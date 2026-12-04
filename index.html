@@ -1,821 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
-        window.__firebase_config = firebaseConfig;
-        window.__initial_auth_token = initialAuthToken;
-        window.__app_id = appId;
-            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNjRiNzdiNDMzZDdhMDAyMWI4NjE4YjhjYTU3ZTMyZGI5MWUxMTMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwMzU5MTU4Nzg4NjI4NjA1Mjg4NCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJkZDM2YmViYzczZDBhZGVhM2U3NmMzY2YzNWM0NzBkZS1pbmRleC5odG1sLTIyIn0sImV4cCI6MTc5NjM4NDIyMywiaWF0IjoxNzk2MzgwNjIzLCJhbGciOiJSUzI1NiJ9.BGHvcuEWFAcewFhid1ZQiCItM7WOjbFsLvv4WucnjA-EPyI94PTFxlBOPk4JmsTxc93AMTNdiXGw3K2iwOS1gCYxe7clbR-cWptAfTdDVvPuvHoeFHUdUGCzcVu830FcPJ1gtgyZ-IbAUNUMWYpkoMVdhzfO0azmAC655lB9tZK3FHlmvnIU5oBe-KdxyHbkqj0B0vXM23N0U-m8rhyK8y_uooUshp5_-skZmbuoFQ3Cg5gqKYVyoDkdbKnx3BlY0fLeg1WueCmtD8nncnKRZUjCTY90dJAHxfD17NMDPtRV8kOD8hYZ8SGmT2QEnWU1kdaQZXCQQfqAA65-MUnY7Q","dd36bebc73d0adea3e76c3cf35c470de-index.html-22")</script><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
-function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
-r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
-
- MIT License
-
- Copyright (c) 2017-2023 W.Y.
-
- Permission is hereby granted, free of charge, to any person obtaining a copy
- of this software and associated documentation files (the "Software"), to deal
- in the Software without restriction, including without limitation the rights
- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- copies of the Software, and to permit persons to whom the Software is
- furnished to do so, subject to the following conditions:
-
- The above copyright notice and this permission notice shall be included in
- all copies or substantial portions of the Software.
-
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- SOFTWARE.
-
-*/
-function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
-function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
-function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
-function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
-var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
-function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
-function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
-function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
-function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
-return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
-function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
-function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
-c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
-function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
-function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
-function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
-function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
-function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
-function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
-d.lastIndex;b.push(e[0])}return b}
-function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
-{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
-function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
-function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
-function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
-f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
-function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
-h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
-marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
-function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
-function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
-document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
-})();</script><script data-bard-client-injected="true">(function() {
-  // Ensure this script is executed only once
-  if (window.firebaseAuthBridgeScriptLoaded) {
-    return;
-  }
-  window.firebaseAuthBridgeScriptLoaded = true;
-
-  let nextTokenPromiseId = 0;
-
-  // Stores { resolve, reject } for ongoing token requests
-  const pendingTokenPromises = {};
-
-  // Listen for messages from the Host Application
-  window.addEventListener('message', function(event) {
-
-    const messageData = event.data;
-
-  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
-      const { success, token, error, promiseId } = messageData ?? {};
-      if (pendingTokenPromises[promiseId]) {
-        if (success) {
-          pendingTokenPromises[promiseId].resolve(token);
-        } else {
-          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
-        }
-        delete pendingTokenPromises[promiseId];
-      }
-    }
-  });
-
-  // Expose a function for the Generated App to request a new Firebase token
-  window.requestNewFirebaseToken = function() {
-    const currentPromiseId = nextTokenPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingTokenPromises[currentPromiseId] = { resolve, reject };
-    });
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: 'REQUEST_NEW_FIREBASE_TOKEN',
-        promiseId: currentPromiseId
-      }, '*');
-    } else {
-      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
-      delete pendingTokenPromises[currentPromiseId];
-    }
-    return promise;
-  };
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
-    }
-
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
-
-
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
-  };
-
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
-
-}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ipath Outco OT Detail — Agent Shift &amp; OT Tracker</title>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ipath Outco OT Detail — Agent Shift & OT Tracker</title>
 
   <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -824,10 +17,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
   <!-- EmailJS Browser SDK for Outlook / Email Automation -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
   <!-- Google Identity Services for Google Cloud / Drive Sync -->
-  <script src="https://accounts.google.com/gsi/client" async="" defer=""></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 
   <style>
     body {
@@ -860,7 +53,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       animation: pulseRing 1.3s infinite;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-3\.5{left:0.875rem}.top-0{top:0px}.top-1\/2{top:50%}.bottom-4{bottom:1rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-4{right:1rem}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-8{margin-top:2rem;margin-bottom:2rem}.mb-1\.5{margin-bottom:0.375rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mb-1{margin-bottom:0.25rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-full{height:100%}.h-1\.5{height:0.375rem}.h-8{height:2rem}.max-h-36{max-height:9rem}.max-h-44{max-height:11rem}.max-h-52{max-height:13rem}.max-h-64{max-height:16rem}.max-h-72{max-height:18rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.w-8{width:2rem}.w-\[90vw\]{width:90vw}.w-\[92vw\]{width:92vw}.min-w-0{min-width:0px}.min-w-\[116px\]{min-width:116px}.min-w-\[120px\]{min-width:120px}.min-w-\[1040px\]{min-width:1040px}.min-w-\[760px\]{min-width:760px}.min-w-\[780px\]{min-width:780px}.min-w-\[860px\]{min-width:860px}.max-w-7xl{max-width:80rem}.max-w-\[160px\]{max-width:160px}.max-w-\[164px\]{max-width:164px}.max-w-\[184px\]{max-width:184px}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-lg{max-width:32rem}.max-w-sm{max-width:24rem}.max-w-\[200px\]{max-width:200px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-400\/40{border-color:rgb(56 189 248 / 0.4)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/60{border-color:rgb(51 65 85 / 0.6)}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228 / var(--tw-border-opacity, 1))}.border-amber-200\/70{border-color:rgb(253 230 138 / 0.7)}.border-rose-500\/60{border-color:rgb(244 63 94 / 0.6)}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254 / var(--tw-border-opacity, 1))}.border-emerald-700\/70{border-color:rgb(4 120 87 / 0.7)}.border-emerald-500\/60{border-color:rgb(16 185 129 / 0.6)}.border-t-transparent{border-top-color:transparent}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/40{background-color:rgb(236 253 245 / 0.4)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/60{background-color:rgb(238 242 255 / 0.6)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-50\/40{background-color:rgb(255 241 242 / 0.4)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-500\/20{background-color:rgb(14 165 233 / 0.2)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-amber-50\/60{background-color:rgb(255 251 235 / 0.6)}.bg-emerald-50\/50{background-color:rgb(236 253 245 / 0.5)}.bg-emerald-50\/70{background-color:rgb(236 253 245 / 0.7)}.bg-indigo-50\/50{background-color:rgb(238 242 255 / 0.5)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-teal-50\/70{background-color:rgb(240 253 250 / 0.7)}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/70{background-color:rgb(2 44 34 / 0.7)}.bg-emerald-950{--tw-bg-opacity:1;background-color:rgb(2 44 34 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-indigo-950{--tw-gradient-to:#1e1b4b var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-1{padding:0.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pl-9{padding-left:2.25rem}.pr-3\.5{padding-right:0.875rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-1\.5{padding-top:0.375rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-top{vertical-align:top}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-none{line-height:1}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-teal-950{--tw-text-opacity:1;color:rgb(4 47 46 / var(--tw-text-opacity, 1))}.text-violet-800{--tw-text-opacity:1;color:rgb(91 33 182 / var(--tw-text-opacity, 1))}.text-violet-950{--tw-text-opacity:1;color:rgb(46 16 101 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-slate-200\/90{color:rgb(226 232 240 / 0.9)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-indigo-600{accent-color:#4f46e5}.accent-blue-600{accent-color:#2563eb}.accent-teal-600{accent-color:#0d9488}.accent-violet-600{accent-color:#7c3aed}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-100{transition-duration:100ms}.duration-200{transition-duration:200ms}.hover\:border-violet-400:hover{--tw-border-opacity:1;border-color:rgb(167 139 250 / var(--tw-border-opacity, 1))}.hover\:border-indigo-400:hover{--tw-border-opacity:1;border-color:rgb(129 140 248 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-100:hover{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.hover\:bg-violet-700:hover{--tw-bg-opacity:1;background-color:rgb(109 40 217 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/30:hover{background-color:rgb(255 255 255 / 0.3)}.hover\:bg-violet-50\/40:hover{background-color:rgb(245 243 255 / 0.4)}.hover\:bg-emerald-900\/70:hover{background-color:rgb(6 78 59 / 0.7)}.hover\:bg-slate-50\/80:hover{background-color:rgb(248 250 252 / 0.8)}.hover\:bg-indigo-50\/40:hover{background-color:rgb(238 242 255 / 0.4)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.focus\:ring-amber-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11 / var(--tw-ring-opacity, 1))}.disabled\:bg-slate-300:disabled{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.disabled\:text-slate-500:disabled{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.disabled\:opacity-40:disabled{opacity:0.4}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:col-span-3{grid-column:span 3 / span 3}.sm\:col-span-4{grid-column:span 4 / span 4}.sm\:h-14{height:3.5rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-start{align-items:flex-start}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-3{gap:0.75rem}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:self-center{align-self:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style><style id="googleidentityservice_button_styles">.qJTHM{-moz-user-select:none;-webkit-user-select:none;-ms-user-select:none;color:#202124;direction:ltr;-webkit-touch-callout:none;font-family:Roboto-Regular,arial,sans-serif;-webkit-font-smoothing:antialiased;font-weight:400;margin:0;overflow:hidden;-webkit-text-size-adjust:100%}.ynRLnc{left:-9999px;position:absolute;top:-9999px}.L6cTce{display:none}.bltWBb{overflow-wrap:break-word;word-break:break-word}.hSRGPd{color:#1a73e8;cursor:pointer;font-weight:500;text-decoration:none}.Bz112c-W3lGp{height:16px;width:16px}.Bz112c-E3DyYd{height:20px;width:20px}.Bz112c-r9oPif{height:24px;width:24px}.Bz112c-u2z5K{height:36px;width:36px}.Bz112c-uaxL4e{border-radius:10px}.LgbsSe-Bz112c{display:block}.S9gUrf-YoZ4jf{border:none;margin:0;padding:0}.S9gUrf-YoZ4jf *{border:none;margin:0;padding:0}.fFW7wc-ibnC6b>.aZ2wEe>div{border-color:#4285f4}.P1ekSe-ZMv3u{transition:height .2s linear}.P1ekSe-ZMv3u>div:first-child{background-color:#1a73e8!important;transition:width .3s linear}.P1ekSe-ZMv3u>div:nth-child(2){background-image:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.7)),linear-gradient(90deg,#1a73e8,#1a73e8)!important}.P1ekSe-ZMv3u>div:nth-child(3){background-image:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.7)),linear-gradient(90deg,#1a73e8,#1a73e8)!important}.haAclf{display:inline-block}.nsm7Bb-HzV7m-LgbsSe{border-radius:4px;box-sizing:border-box;transition:background-color .218s,border-color .218s;-moz-user-select:none;-webkit-user-select:none;-ms-user-select:none;-webkit-appearance:none;background-color:#fff;background-image:none;border:1px solid #dadce0;color:#3c4043;cursor:pointer;font-family:Google Sans,arial,sans-serif;font-size:.875rem;height:40px;letter-spacing:.25px;outline:none;overflow:hidden;padding:0 12px;position:relative;text-align:center;vertical-align:middle;white-space:nowrap;width:auto}.nsm7Bb-HzV7m-LgbsSe.TzA9Ye-LgbsSe{font-size:14px}@media screen and (-ms-high-contrast:active){.nsm7Bb-HzV7m-LgbsSe{border:2px solid windowText;color:windowText}}@media screen and (preferes-contrast:more){.nsm7Bb-HzV7m-LgbsSe{color:#000}}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe{font-size:.875rem;height:32px;letter-spacing:.25px;padding:0 10px}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe.TzA9Ye-LgbsSe{font-size:14px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe{font-size:.6875rem;height:20px;letter-spacing:.3px;padding:0 8px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe.TzA9Ye-LgbsSe{font-size:11px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe{padding:0;width:40px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.pSzOP-SxQuSe{width:32px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.purZT-SxQuSe{width:20px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK{border-radius:20px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK.pSzOP-SxQuSe{border-radius:16px}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK.purZT-SxQuSe{border-radius:10px}.nsm7Bb-HzV7m-LgbsSe.i5vt6e-to915-Ia7Qfc{border:1px solid #8e918f;background-color:#131314;color:#e3e3e3}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc{border:none;color:#fff}.nsm7Bb-HzV7m-LgbsSe.MFS4be-v3pZbf-Ia7Qfc{background-color:#1a73e8}.nsm7Bb-HzV7m-LgbsSe.MFS4be-JaPV2b-Ia7Qfc{background-color:#202124;color:#e8eaed}@media screen and (prefers-contrast:more){.nsm7Bb-HzV7m-LgbsSe.MFS4be-JaPV2b-Ia7Qfc{color:#fff}}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:18px;margin-right:8px;min-width:18px;width:18px}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:14px;min-width:14px;width:14px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{height:10px;min-width:10px;width:10px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin-left:8px;margin-right:-4px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin:0;padding:10px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{padding:8px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c{padding:4px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-top-left-radius:3px;border-bottom-left-radius:3px;display:flex;justify-content:center;align-items:center;background-color:#fff;height:36px;margin-left:-10px;margin-right:12px;min-width:36px;width:36px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf .nsm7Bb-HzV7m-LgbsSe-Bz112c,.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf .nsm7Bb-HzV7m-LgbsSe-Bz112c{margin:0;padding:0}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{height:28px;margin-left:-8px;margin-right:10px;min-width:28px;width:28px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{height:16px;margin-left:-6px;margin-right:8px;min-width:16px;width:16px}.nsm7Bb-HzV7m-LgbsSe.Bz112c-LgbsSe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:3px;margin-left:2px;margin-right:0;padding:0}.nsm7Bb-HzV7m-LgbsSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:18px}.nsm7Bb-HzV7m-LgbsSe.pSzOP-SxQuSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:14px}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:8px}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-bN97Pc-sM5MNb{display:flex;align-items:center;flex-direction:row;justify-content:space-between;flex-wrap:nowrap;height:100%;position:relative;width:100%}.nsm7Bb-HzV7m-LgbsSe .oXtfBe-l4eHX{justify-content:center}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-BPrWId{flex-grow:1;font-family:Google Sans,arial,sans-serif;font-weight:500;overflow:hidden;text-overflow:ellipsis;vertical-align:top}.nsm7Bb-HzV7m-LgbsSe.purZT-SxQuSe .nsm7Bb-HzV7m-LgbsSe-BPrWId{font-weight:300}.nsm7Bb-HzV7m-LgbsSe .oXtfBe-l4eHX .nsm7Bb-HzV7m-LgbsSe-BPrWId{flex-grow:0}.nsm7Bb-HzV7m-LgbsSe .nsm7Bb-HzV7m-LgbsSe-MJoBVe{transition:background-color .218s;bottom:0;left:0;position:absolute;right:0;top:0}.nsm7Bb-HzV7m-LgbsSe:focus,.nsm7Bb-HzV7m-LgbsSe:hover{box-shadow:none;border-color:rgb(210,227,252);outline:none}.nsm7Bb-HzV7m-LgbsSe:focus-within{outline:2px solid #00639b;border-color:transparent}.nsm7Bb-HzV7m-LgbsSe:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(66,133,244,.08)}.nsm7Bb-HzV7m-LgbsSe:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(66,133,244,.1)}.nsm7Bb-HzV7m-LgbsSe.i5vt6e-to915-Ia7Qfc:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.08)}.nsm7Bb-HzV7m-LgbsSe.i5vt6e-to915-Ia7Qfc:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe.i5vt6e-to915-Ia7Qfc:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.12)}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:hover .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.24)}.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:active .nsm7Bb-HzV7m-LgbsSe-MJoBVe,.nsm7Bb-HzV7m-LgbsSe.MFS4be-Ia7Qfc:focus .nsm7Bb-HzV7m-LgbsSe-MJoBVe{background:rgba(255,255,255,.32)}.nsm7Bb-HzV7m-LgbsSe .n1UuX-DkfjY{border-radius:50%;display:flex;height:20px;margin-left:-4px;margin-right:8px;min-width:20px;width:20px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId{font-family:Roboto;font-size:12px;text-align:left}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff .fmcmS,.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .ssJRIf{overflow:hidden;text-overflow:ellipsis}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{display:flex;align-items:center;color:#5f6368;fill:#5f6368;font-size:11px;font-weight:400}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.i5vt6e-to915-Ia7Qfc .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{color:#c4c7c5;fill:#c4c7c5}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.MFS4be-Ia7Qfc .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{color:#e8eaed;fill:#e8eaed}@media screen and (prefers-contrast:more){.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff,.nsm7Bb-HzV7m-LgbsSe.jVeSEe.MFS4be-Ia7Qfc .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff{color:#000;fill:#000}}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-BPrWId .K4efff .Bz112c{height:18px;margin:-3px -3px -3px 2px;min-width:18px;width:18px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-top-left-radius:0;border-bottom-left-radius:0;border-top-right-radius:3px;border-bottom-right-radius:3px;margin-left:12px;margin-right:-10px}.nsm7Bb-HzV7m-LgbsSe.jVeSEe.JGcpL-RbRzK .nsm7Bb-HzV7m-LgbsSe-Bz112c-haAclf{border-radius:18px}.L5Fo6c-sM5MNb{border:0;display:block;left:0;position:relative;top:0}.L5Fo6c-bF1uUb{border-radius:4px;bottom:0;cursor:pointer;left:0;position:absolute;right:0;top:0}.L5Fo6c-bF1uUb:focus{border:none;outline:none}sentinel{}</style></head>
+</head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
 
   <!-- ==================== TOP NAVIGATION HEADER ==================== -->
@@ -869,31 +62,47 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <!-- Brand / Title with Official ipath INFOTECH Logo (Ipath-500.jpg + Exact Vector Match) -->
       <div class="flex items-center gap-3 min-w-0">
         <div class="h-12 sm:h-14 min-w-[116px] max-w-[184px] rounded-xl bg-white px-3 py-1.5 flex items-center justify-center shadow-md border border-slate-700/60 shrink-0 overflow-hidden">
-          <img id="brandLogoImg" src="./Ipath-500.jpg" alt="ipath INFOTECH Logo" onload="this.classList.remove('hidden');var fb=document.getElementById('brandLogoFallback');if(fb){fb.classList.add('hidden');fb.classList.remove('flex');}" onerror="this.classList.add('hidden');var fb=document.getElementById('brandLogoFallback');if(fb){fb.classList.remove('hidden');fb.classList.add('flex');}" class="h-full w-auto max-w-[164px] object-contain hidden">
-          <div id="brandLogoFallback" class="items-center justify-center h-full flex">
+          <img
+            id="brandLogoImg"
+            src="./Ipath-500.jpg"
+            alt="ipath INFOTECH Logo"
+            onload="this.classList.remove('hidden');var fb=document.getElementById('brandLogoFallback');if(fb){fb.classList.add('hidden');fb.classList.remove('flex');}"
+            onerror="this.classList.add('hidden');var fb=document.getElementById('brandLogoFallback');if(fb){fb.classList.remove('hidden');fb.classList.add('flex');}"
+            class="h-full w-auto max-w-[164px] object-contain"
+          />
+          <div id="brandLogoFallback" class="hidden items-center justify-center h-full">
             <svg class="h-full w-auto max-w-[160px]" viewBox="0 0 500 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ipath INFOTECH">
               <!-- Blue lowercase 'i' (dot + rounded stem) -->
-              <circle cx="42" cy="43" r="15.5" fill="#0063A7"></circle>
-              <rect x="27" y="66" width="30" height="100" rx="15" fill="#0063A7"></rect>
+              <circle cx="42" cy="43" r="15.5" fill="#0063A7" />
+              <rect x="27" y="66" width="30" height="100" rx="15" fill="#0063A7" />
 
               <!-- Charcoal lowercase 'p' (descender stem + circular bowl) -->
-              <rect x="70" y="66" width="30" height="146" rx="15" fill="#282828"></rect>
-              <circle cx="126" cy="116" r="35.5" stroke="#282828" stroke-width="29"></circle>
+              <rect x="70" y="66" width="30" height="146" rx="15" fill="#282828" />
+              <circle cx="126" cy="116" r="35.5" stroke="#282828" stroke-width="29" />
 
               <!-- Charcoal lowercase 'a' (circular bowl + right stem) -->
-              <circle cx="236" cy="116" r="35.5" stroke="#282828" stroke-width="29"></circle>
-              <rect x="259" y="66" width="30" height="100" rx="15" fill="#282828"></rect>
+              <circle cx="236" cy="116" r="35.5" stroke="#282828" stroke-width="29" />
+              <rect x="259" y="66" width="30" height="100" rx="15" fill="#282828" />
 
               <!-- Charcoal lowercase 't' (tall rounded stem with foot + crossbar) -->
-              <path d="M 324 54 L 324 132 C 324 148 332 152 346 152" stroke="#282828" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"></path>
-              <line x1="306" y1="79" x2="351" y2="79" stroke="#282828" stroke-width="26" stroke-linecap="round"></line>
+              <path d="M 324 54 L 324 132 C 324 148 332 152 346 152" stroke="#282828" stroke-width="29" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="306" y1="79" x2="351" y2="79" stroke="#282828" stroke-width="26" stroke-linecap="round" />
 
               <!-- Charcoal lowercase 'h' (ascender stem + smooth arch & right leg) -->
-              <rect x="370" y="28" width="30" height="138" rx="15" fill="#282828"></rect>
-              <path d="M 385 112 C 385 80.5 406 80.5 424 80.5 C 444 80.5 456 93 456 116 L 456 151.5" stroke="#282828" stroke-width="29" stroke-linecap="round"></path>
+              <rect x="370" y="28" width="30" height="138" rx="15" fill="#282828" />
+              <path d="M 385 112 C 385 80.5 406 80.5 424 80.5 C 444 80.5 456 93 456 116 L 456 151.5" stroke="#282828" stroke-width="29" stroke-linecap="round" />
 
               <!-- Spaced uppercase 'I N F O T E C H' subtitle -->
-              <text x="142" y="211" textLength="328" lengthAdjust="spacing" fill="#282828" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400">INFOTECH</text>
+              <text
+                x="142"
+                y="211"
+                textLength="328"
+                lengthAdjust="spacing"
+                fill="#282828"
+                font-family="'Inter', 'Helvetica Neue', Arial, sans-serif"
+                font-size="27"
+                font-weight="400"
+              >INFOTECH</text>
             </svg>
           </div>
         </div>
@@ -905,16 +114,32 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <!-- Right Controls: Sync Pill + Role Switcher -->
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <button id="syncStatusPill" type="button" onclick="retryCloudSync()" title="Click to refresh or retry cloud sync" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition bg-emerald-950/70 border-emerald-700/70 text-emerald-200 hover:bg-emerald-900/70">
-          <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="syncStatusText">Cloud Sync Live</span>
+        <button
+          id="syncStatusPill"
+          type="button"
+          onclick="retryCloudSync()"
+          title="Click to refresh or retry cloud sync"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 transition"
+        >
+          <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="syncStatusText">Connecting...</span>
         </button>
 
         <div class="inline-flex items-center bg-slate-900 p-1 rounded-xl border border-slate-700/80">
-          <button id="navAgentBtn" type="button" onclick="switchView('agent')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+          <button
+            id="navAgentBtn"
+            type="button"
+            onclick="switchView('agent')"
+            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition"
+          >
             Agent Terminal
           </button>
-          <button id="navAdminBtn" type="button" onclick="requestConsoleAccess()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm flex items-center gap-1.5 transition">
+          <button
+            id="navAdminBtn"
+            type="button"
+            onclick="requestConsoleAccess()"
+            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition"
+          >
             <span id="navAdminLockIcon">🔒</span>
             <span id="navAdminLabel">Admin / TL Console</span>
           </button>
@@ -924,18 +149,20 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </header>
 
   <!-- ==================== GLOBAL STATUS BANNERS ==================== -->
-  <!-- Google Sign-In Required Banner (shown only on permission-denied) -->
+  <!-- Cloud Sync / Session Banner (shown only if cloud database rejects auth token) -->
   <div id="authSignInBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-950">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
       <div class="flex items-start sm:items-center gap-2.5">
         <span class="text-lg">⚠️</span>
         <div>
-          <strong>Google Sign-In Required to View Live Shifts:</strong> Please click <strong>Sign in</strong> in the top-right corner of the page with your Google Account, then reload this portal.
+          <strong>Cloud Sync Session Needs Refresh:</strong>
+          <span id="authSignInBannerDetail">Your browser session token for live cloud sync may have expired or been blocked. Try <strong>Retry Sync</strong>, refresh the main browser tab, or switch to Local Mode.</span>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="window.location.reload()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs">Reload Page</button>
-        <button type="button" onclick="retryCloudSync()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-bold text-xs">Retry Sync</button>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" onclick="retryCloudSync()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs">Retry Sync</button>
+        <button type="button" onclick="window.location.reload()" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 font-bold text-xs">Reload Preview</button>
+        <button type="button" onclick="switchToLocalModeFallback()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">Continue Locally</button>
       </div>
     </div>
   </div>
@@ -963,13 +190,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">IST (UTC+5:30)</span>
             <span class="text-xs font-medium text-slate-500">India Standard Time</span>
           </div>
-          <div id="clockIST" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums">16:19:23</div>
-          <div id="dateIST" class="text-xs font-medium text-slate-500 mt-1">04/12/2026 (DD/MM/YYYY)</div>
+          <div id="clockIST" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums">--:--:--</div>
+          <div id="dateIST" class="text-xs font-medium text-slate-500 mt-1">--/--/---- (DD/MM/YYYY)</div>
         </div>
         <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+            <circle cx="12" cy="12" r="9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
           </svg>
         </div>
       </div>
@@ -981,13 +208,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">GMT (UTC+0:00)</span>
             <span class="text-xs font-medium text-slate-500">Greenwich Mean Time (UK)</span>
           </div>
-          <div id="clockGMT" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums">10:49:23</div>
-          <div id="dateGMT" class="text-xs font-medium text-slate-500 mt-1">04/12/2026 (DD/MM/YYYY)</div>
+          <div id="clockGMT" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 tabular-nums">--:--:--</div>
+          <div id="dateGMT" class="text-xs font-medium text-slate-500 mt-1">--/--/---- (DD/MM/YYYY)</div>
         </div>
         <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+            <circle cx="12" cy="12" r="9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
           </svg>
         </div>
       </div>
@@ -997,7 +224,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <section id="agentView" class="space-y-5">
 
       <!-- Option 1: Individual Agent Email + 4-6 Digit PIN Login Card -->
-      <div id="agentLoginCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden max-w-xl mx-auto">
+      <div id="agentLoginCard" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden max-w-xl mx-auto">
         <div class="p-6 border-b border-slate-100 bg-gradient-to-r from-slate-900 to-indigo-950 text-white">
           <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-xl shrink-0">🔐</div>
@@ -1014,22 +241,45 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
           <div>
             <label for="agentLoginSelect" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Select Your Name / Work Email *</label>
-            <select id="agentLoginSelect" required="" onchange="onAgentLoginSelectChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none"><option value="">-- Select your name --</option><option value="ankit.gour@ipathinfotech.com">Ankit Gour (ankit.gour@ipathinfotech.com)</option><option value="darshit.raichura@ipathinfotech.com">Darshit Raichura (darshit.raichura@ipathinfotech.com)</option><option value="harsh.patel@ipathinfotech.com">Harsh Patel (harsh.patel@ipathinfotech.com)</option><option value="jaimin.patel@ipathinfotech.com">Jaimin Patel (jaimin.patel@ipathinfotech.com)</option><option value="karan.acharya@ipathinfotech.com">Karan Acharya (karan.acharya@ipathinfotech.com)</option><option value="mustufa.bahelim@ipathinfotech.com">Mustufa Bahelim (mustufa.bahelim@ipathinfotech.com)</option><option value="niraj.shah@ipathinfotech.com">Niraj Shah (niraj.shah@ipathinfotech.com)</option><option value="rahul.makwana@ipathinfotech.com">Rahul Makwana (rahul.makwana@ipathinfotech.com)</option><option value="simon.leon@ipathinfotech.com">Simon Leon (simon.leon@ipathinfotech.com)</option><option value="OTHER">Other / Adhoc Work Email...</option></select>
+            <select
+              id="agentLoginSelect"
+              required
+              onchange="onAgentLoginSelectChange()"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none"
+            >
+              <option value="">-- Select your name --</option>
+            </select>
           </div>
 
           <div id="agentLoginCustomEmailWrap" class="hidden">
             <label for="agentLoginCustomEmail" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Enter Your Work Email *</label>
-            <input id="agentLoginCustomEmail" type="email" placeholder="your.name@ipathinfotech.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+            <input
+              id="agentLoginCustomEmail"
+              type="email"
+              placeholder="your.name@ipathinfotech.com"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none"
+            />
           </div>
 
           <div>
             <label for="agentLoginPin" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Personal PIN (4–6 Digits) *</label>
-            <input id="agentLoginPin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" required="" autocomplete="off" placeholder="Enter 4–6 digit PIN (Initial default: 1234)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest focus:ring-2 focus:ring-indigo-500 outline-none">
+            <input
+              id="agentLoginPin"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]{4,6}"
+              minlength="4"
+              maxlength="6"
+              required
+              autocomplete="off"
+              placeholder="Enter 4–6 digit PIN (Initial default: 1234)"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest focus:ring-2 focus:ring-indigo-500 outline-none"
+            />
             <p class="text-[11px] text-slate-500 mt-1.5">First time signing in? Enter your initial PIN (<code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">1234</code> unless reset by Admin) and you will be prompted to choose your own 4–6 digit PIN.</p>
           </div>
 
           <label class="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 cursor-pointer">
-            <input id="agentStaySignedIn" type="checkbox" checked="" class="w-4 h-4 accent-indigo-600">
+            <input id="agentStaySignedIn" type="checkbox" checked class="w-4 h-4 accent-indigo-600" />
             <div>
               <div class="text-xs font-bold text-slate-800">Stay signed in on this device</div>
               <div class="text-[11px] text-slate-500">Uncheck if you are using a shared floor computer.</div>
@@ -1038,7 +288,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
           <div id="agentLoginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs font-bold text-rose-700"></div>
 
-          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2">
+          <button
+            type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2"
+          >
             <span>🔓</span>
             <span>Sign In to My Shifts</span>
           </button>
@@ -1050,12 +303,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
 
       <!-- Main Agent Shift Terminal Card (Shown After Sign-In or When Login Is Off) -->
-      <div id="agentTerminalCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hidden">
+      <div id="agentTerminalCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <!-- Signed-in Agent Session Strip -->
-        <div id="agentSessionBar" class="bg-slate-900 text-white px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+        <div id="agentSessionBar" class="hidden bg-slate-900 text-white px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-            <span id="agentSessionText" class="font-bold truncate">Signed in as Darshit Raichura (darshit.raichura@ipathinfotech.com) • Stay signed in</span>
+            <span id="agentSessionText" class="font-bold truncate">Signed in</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button id="btnAgentChangePin" type="button" onclick="openAgentChangePinModal(false)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-[11px] transition">🔑 Change PIN</button>
@@ -1071,7 +324,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Agent Shift Terminal</h2>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Select your assigned shift below. Timestamps are captured directly from your computer clock in both IST &amp; GMT.</p>
             </div>
-            <button id="voiceFeedbackToggleBtn" type="button" onclick="toggleVoiceFeedback()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition self-start sm:self-auto">
+            <button
+              id="voiceFeedbackToggleBtn"
+              type="button"
+              onclick="toggleVoiceFeedback()"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition self-start sm:self-auto"
+            >
               <span id="voiceFeedbackIcon">🔊</span>
               <span id="voiceFeedbackText">Voice Feedback On</span>
             </button>
@@ -1082,12 +340,24 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <label for="agentSearchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Find Your Shift</label>
               <div class="relative">
                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
-                <input id="agentSearchInput" type="text" oninput="renderAgentSelector()" placeholder="Search your name, email, or requested by..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                <input
+                  id="agentSearchInput"
+                  type="text"
+                  oninput="renderAgentSelector()"
+                  placeholder="Search your name, email, or requested by..."
+                  class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+                />
               </div>
             </div>
             <div>
               <label for="agentShiftSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Select Assigned Shift</label>
-              <select id="agentShiftSelect" onchange="selectAgentShift(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"><option value="">-- Choose your shift --</option></select>
+              <select
+                id="agentShiftSelect"
+                onchange="selectAgentShift(this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+              >
+                <option value="">-- Choose your shift --</option>
+              </select>
             </div>
           </div>
         </div>
@@ -1095,7 +365,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <!-- Body States -->
         <div class="p-5 sm:p-6">
           <!-- Loading State -->
-          <div id="agentLoadingState" class="py-12 text-center space-y-3 hidden">
+          <div id="agentLoadingState" class="hidden py-12 text-center space-y-3">
             <div class="w-9 h-9 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
             <div class="text-sm font-bold text-slate-700">Syncing live shifts...</div>
           </div>
@@ -1118,10 +388,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <h3 class="text-base font-extrabold text-slate-800">No Shift Selected</h3>
               <p class="text-xs sm:text-sm text-slate-500">Choose your shift from the dropdown or click one of your assigned shift cards below.</p>
             </div>
-            <div id="agentQuickCardsWrap" class="space-y-3 hidden">
+            <div id="agentQuickCardsWrap" class="hidden space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Quick-Select Assigned Shifts</h3>
-                <span id="agentQuickCardsCount" class="text-xs font-semibold text-slate-400">1 shift(s) available</span>
+                <span id="agentQuickCardsCount" class="text-xs font-semibold text-slate-400"></span>
               </div>
               <div id="agentQuickCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </div>
@@ -1155,7 +425,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Hours Spent</div>
                   <div id="wsHoursSpent" class="text-lg font-extrabold text-indigo-600 tabular-nums">--</div>
                 </div>
-                <button type="button" onclick="selectAgentShift('')" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+                <button
+                  type="button"
+                  onclick="selectAgentShift('')"
+                  class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition"
+                >
                   Change Shift
                 </button>
               </div>
@@ -1186,11 +460,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <div id="wsStartTimestampBox" class="pt-1 text-xs text-slate-600">Not recorded yet. Click below or use Voice when starting your shift.</div>
                 </div>
                 <div class="flex items-stretch gap-2">
-                  <button id="btnRecordDayStart" type="button" onclick="recordDayStart(false)" class="flex-1 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                  <button
+                    id="btnRecordDayStart"
+                    type="button"
+                    onclick="recordDayStart(false)"
+                    class="flex-1 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2"
+                  >
                     <span>▶</span>
                     <span id="btnRecordDayStartLabel">Record Day Start</span>
                   </button>
-                  <button id="btnVoiceDayStart" type="button" onclick="startVoiceCommand('start')" title="Click to speak: 'Start Day' or 'Clock In'" class="px-4 py-3.5 rounded-xl bg-white hover:bg-emerald-100 disabled:opacity-40 border-2 border-emerald-300 text-emerald-700 font-bold text-xs flex items-center gap-1.5 transition shrink-0">
+                  <button
+                    id="btnVoiceDayStart"
+                    type="button"
+                    onclick="startVoiceCommand('start')"
+                    title="Click to speak: 'Start Day' or 'Clock In'"
+                    class="px-4 py-3.5 rounded-xl bg-white hover:bg-emerald-100 disabled:opacity-40 border-2 border-emerald-300 text-emerald-700 font-bold text-xs flex items-center gap-1.5 transition shrink-0"
+                  >
                     <span>🎤</span>
                     <span>Voice</span>
                   </button>
@@ -1208,11 +493,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <div id="wsEndTimestampBox" class="pt-1 text-xs text-slate-600">Available after Day Start is recorded. Includes a 3-second undo guardrail.</div>
                 </div>
                 <div class="flex items-stretch gap-2">
-                  <button id="btnRecordDayEnd" type="button" onclick="initiateDayEnd(false)" class="flex-1 py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                  <button
+                    id="btnRecordDayEnd"
+                    type="button"
+                    onclick="initiateDayEnd(false)"
+                    class="flex-1 py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2"
+                  >
                     <span>⏹</span>
                     <span id="btnRecordDayEndLabel">Record Day End</span>
                   </button>
-                  <button id="btnVoiceDayEnd" type="button" onclick="startVoiceCommand('end')" title="Click to speak: 'End Day' or 'Clock Out'" class="px-4 py-3.5 rounded-xl bg-white hover:bg-rose-100 disabled:opacity-40 border-2 border-rose-300 text-rose-700 font-bold text-xs flex items-center gap-1.5 transition shrink-0">
+                  <button
+                    id="btnVoiceDayEnd"
+                    type="button"
+                    onclick="startVoiceCommand('end')"
+                    title="Click to speak: 'End Day' or 'Clock Out'"
+                    class="px-4 py-3.5 rounded-xl bg-white hover:bg-rose-100 disabled:opacity-40 border-2 border-rose-300 text-rose-700 font-bold text-xs flex items-center gap-1.5 transition shrink-0"
+                  >
                     <span>🎤</span>
                     <span>Voice</span>
                   </button>
@@ -1231,7 +527,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Assigned Task / Shift Notes</div>
                 <div id="wsTaskDescription" class="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">—</div>
               </div>
-              <button type="button" onclick="openTaskModal()" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold shrink-0 transition">
+              <button
+                type="button"
+                onclick="openTaskModal()"
+                class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold shrink-0 transition"
+              >
                 📝 Update / Explain Task
               </button>
             </div>
@@ -1241,7 +541,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </section>
 
     <!-- ==================== ADMIN / TEAM LEADER CONSOLE VIEW ==================== -->
-    <section id="adminView" class="space-y-6 hidden">
+    <section id="adminView" class="hidden space-y-6">
 
       <!-- Role & Action Toolbar -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
@@ -1250,13 +550,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div id="consoleRoleIcon" class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg font-bold shadow-sm">🛡️</div>
             <div>
               <div class="flex items-center gap-2">
-                <h2 id="consoleRoleTitle" class="text-lg font-extrabold text-slate-900">Administrator Console (Administrator)</h2>
-                <span id="consoleScopeBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Full Admin Access</span>
+                <h2 id="consoleRoleTitle" class="text-lg font-extrabold text-slate-900">Administrator Console</h2>
+                <span id="consoleScopeBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Full Access</span>
               </div>
-              <p id="consoleRoleSubtitle" class="text-xs text-slate-500">Full access to all teams, global settings, Google Cloud Sync, bulk uploads, manual amendments, and payroll exports.</p>
+              <p id="consoleRoleSubtitle" class="text-xs text-slate-500">Manage shifts, automated Outlook reminders, manual time amendments, and payroll exports.</p>
             </div>
           </div>
-          <button type="button" onclick="logoutConsole()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition self-start sm:self-auto">
+          <button
+            type="button"
+            onclick="logoutConsole()"
+            class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition self-start sm:self-auto"
+          >
             🔒 Lock Console
           </button>
         </div>
@@ -1301,7 +605,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Shifts</div>
-          <div id="statTotalShifts" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 tabular-nums">7</div>
+          <div id="statTotalShifts" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 tabular-nums">0</div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Active On Shift</div>
@@ -1309,11 +613,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">Completed</div>
-          <div id="statCompletedShifts" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1 tabular-nums">7</div>
+          <div id="statCompletedShifts" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1 tabular-nums">0</div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="text-xs font-bold uppercase tracking-wider text-sky-600">Total OT Hours</div>
-          <div id="statTotalHours" class="text-2xl sm:text-3xl font-extrabold text-sky-600 mt-1 tabular-nums">57.45h</div>
+          <div id="statTotalHours" class="text-2xl sm:text-3xl font-extrabold text-sky-600 mt-1 tabular-nums">0.00h</div>
         </div>
       </div>
 
@@ -1334,7 +638,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
             <div>
               <label for="batchRequestedBy" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Requested By *</label>
-              <select id="batchRequestedBy" required="" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+              <select
+                id="batchRequestedBy"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none"
+              >
                 <option value="Bretton Deere">Bretton Deere</option>
                 <option value="Christi Fell">Christi Fell</option>
                 <option value="Peter Dosanjh">Peter Dosanjh</option>
@@ -1343,12 +651,22 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div>
               <label for="batchShiftDate" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Date of Shift *</label>
               <div class="flex items-center gap-2">
-                <input id="batchShiftDate" type="date" required="" onchange="updateBatchDatePreview()" class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
-                <span id="batchShiftDateBadge" class="px-3 py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold tabular-nums shrink-0">04/12/2026</span>
+                <input
+                  id="batchShiftDate"
+                  type="date"
+                  required
+                  onchange="updateBatchDatePreview()"
+                  class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none"
+                />
+                <span id="batchShiftDateBadge" class="px-3 py-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold tabular-nums shrink-0">--/--/----</span>
               </div>
             </div>
             <div class="flex items-end">
-              <button type="button" onclick="addBatchSlot()" class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition">
+              <button
+                type="button"
+                onclick="addBatchSlot()"
+                class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition"
+              >
                 + Add Extra Team Member
               </button>
             </div>
@@ -1363,10 +681,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               Automatic reminders trigger if Day Start or Day End is missed by more than <strong class="text-slate-800">20 minutes</strong>.
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="resetBatchSlots()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
+              <button
+                type="button"
+                onclick="resetBatchSlots()"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition"
+              >
                 Clear Slots
               </button>
-              <button id="btnBatchSubmit" type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-md transition flex items-center gap-2">
+              <button
+                id="btnBatchSubmit"
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-md transition flex items-center gap-2"
+              >
                 <span>🚀</span>
                 <span>Save Shift &amp; Email Agent(s)</span>
               </button>
@@ -1385,7 +711,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">
-                Showing: <span id="filteredCountBadge" class="text-indigo-700">7</span> • Total OT: <span id="filteredHoursBadge" class="text-emerald-700">57.45h</span>
+                Showing: <span id="filteredCountBadge" class="text-indigo-700">0</span> • Total OT: <span id="filteredHoursBadge" class="text-emerald-700">0.00h</span>
               </div>
               <button type="button" onclick="exportFilteredCSV()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold transition">
                 📄 Export CSV
@@ -1400,11 +726,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
             <div>
               <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">From Date</label>
-              <input id="filterDateFrom" type="date" onchange="renderAdminTable()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
+              <input id="filterDateFrom" type="date" onchange="renderAdminTable()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium" />
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">To Date</label>
-              <input id="filterDateTo" type="date" onchange="renderAdminTable()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
+              <input id="filterDateTo" type="date" onchange="renderAdminTable()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium" />
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Requested By</label>
@@ -1417,7 +743,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Agent</label>
-              <select id="filterAgent" onchange="renderAdminTable()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium"><option value="ALL">All Agents</option><option value="Darshit Raichura">Darshit Raichura</option><option value="Harsh Patel">Harsh Patel</option><option value="Niraj Shah">Niraj Shah</option><option value="Rahul Makwana">Rahul Makwana</option></select>
+              <select id="filterAgent" onchange="renderAdminTable()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
+                <option value="ALL">All Agents</option>
+              </select>
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Status</label>
@@ -1432,7 +760,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div>
               <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Keyword / Reset</label>
               <div class="flex gap-1.5">
-                <input id="filterKeyword" type="text" oninput="renderAdminTable()" placeholder="Search..." class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs">
+                <input id="filterKeyword" type="text" oninput="renderAdminTable()" placeholder="Search..." class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
                 <button type="button" onclick="resetRosterFilters()" title="Reset all filters" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-600">↺</button>
               </div>
             </div>
@@ -1528,7 +856,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <!-- ==================== MODALS ==================== -->
 
   <!-- 1. Admin / Team Leader PIN Login Modal -->
-  <div id="pinLoginModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+  <div id="pinLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
         <div>
@@ -1540,10 +868,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <form onsubmit="handlePinLoginSubmit(event)" class="space-y-4">
         <div>
           <label for="pinInput" class="block text-xs font-bold text-slate-700 mb-1">Access PIN *</label>
-          <input id="pinInput" type="password" required="" autocomplete="off" placeholder="Enter Admin or TL PIN..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+          <input
+            id="pinInput"
+            type="password"
+            required
+            autocomplete="off"
+            placeholder="Enter Admin or TL PIN..."
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none"
+          />
           <p class="text-[11px] text-slate-400 mt-1.5">Default Administrator PIN: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">admin123</code></p>
         </div>
-        <div id="pinLoginError" class="rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700">Invalid PIN. Please enter the Administrator PIN or a valid Team Leader PIN.</div>
+        <div id="pinLoginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700"></div>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" onclick="closePinLoginModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">Unlock Console</button>
@@ -1562,11 +897,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <form onsubmit="handleChangeAdminPin(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Administrator Display Name (for Audit Trail)</label>
-          <input id="cfgAdminName" type="text" required="" placeholder="e.g. Darshit Raichura (Admin)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <input id="cfgAdminName" type="text" required placeholder="e.g. Darshit Raichura (Admin)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">New Admin PIN *</label>
-          <input id="cfgNewAdminPin" type="password" required="" minlength="4" placeholder="Minimum 4 characters" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <input id="cfgNewAdminPin" type="password" required minlength="4" placeholder="Minimum 4 characters" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeChangePinModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">Cancel</button>
@@ -1587,7 +922,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <button type="button" onclick="closeTaskModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
       </div>
       <form onsubmit="handleSaveAgentTask(event)" class="space-y-4">
-        <textarea id="agentTaskTextarea" rows="5" required="" placeholder="Explain the work completed, calls handled, or awaiting data notes..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+        <textarea
+          id="agentTaskTextarea"
+          rows="5"
+          required
+          placeholder="Explain the work completed, calls handled, or awaiting data notes..."
+          class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
+        ></textarea>
         <div class="flex justify-end gap-2">
           <button type="button" onclick="closeTaskModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Save Task Notes</button>
@@ -1608,13 +949,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
 
       <form onsubmit="handleSaveAmendment(event)" class="space-y-4">
-        <input type="hidden" id="amendRecordId">
+        <input type="hidden" id="amendRecordId" />
 
         <!-- Editor Meta & Timezone Selector -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Amended By (Logged in Audit Trail)</label>
-            <input id="amendActorName" type="text" required="" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800">
+            <input id="amendActorName" type="text" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800" />
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Input Timezone</label>
@@ -1638,7 +979,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Task / Notes</label>
-            <input id="amendTask" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs">
+            <input id="amendTask" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
           </div>
         </div>
 
@@ -1653,7 +994,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <button type="button" onclick="fillAmendPreset('start', 'clear')" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-[10px] font-bold text-slate-600 hover:bg-slate-100">Clear</button>
               </div>
             </div>
-            <input id="amendStartInput" type="datetime-local" oninput="updateAmendLivePreview()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
+            <input id="amendStartInput" type="datetime-local" oninput="updateAmendLivePreview()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold" />
             <div id="amendStartPreview" class="text-[11px] text-slate-600 font-medium">Not set</div>
           </div>
 
@@ -1666,7 +1007,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <button type="button" onclick="fillAmendPreset('end', 'clear')" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-[10px] font-bold text-slate-600 hover:bg-slate-100">Clear</button>
               </div>
             </div>
-            <input id="amendEndInput" type="datetime-local" oninput="updateAmendLivePreview()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">
+            <input id="amendEndInput" type="datetime-local" oninput="updateAmendLivePreview()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold" />
             <div id="amendEndPreview" class="text-[11px] text-slate-600 font-medium">Not set</div>
           </div>
         </div>
@@ -1682,7 +1023,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <label for="amendReasonInput" class="block text-xs font-extrabold text-amber-950">
             Amendment Reason / Audit Note * <span class="text-rose-600">(Compulsory)</span>
           </label>
-          <input id="amendReasonInput" type="text" required="" placeholder="e.g. Agent forgot to click Day End — verified against Outco call logs" class="w-full rounded-xl border border-amber-300 bg-white px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+          <input
+            id="amendReasonInput"
+            type="text"
+            required
+            placeholder="e.g. Agent forgot to click Day End — verified against Outco call logs"
+            class="w-full rounded-xl border border-amber-300 bg-white px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none"
+          />
           <p class="text-[11px] text-amber-800">Mandatory for HR audit compliance. Saved with your name and exact IST/GMT timestamp.</p>
         </div>
 
@@ -1715,21 +1062,21 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <form onsubmit="handleSaveEmailJs(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">EmailJS Public Key *</label>
-          <input id="cfgPublicKey" type="text" placeholder="e.g. xYz123AbC..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <input id="cfgPublicKey" type="text" placeholder="e.g. xYz123AbC..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Service ID *</label>
-            <input id="cfgServiceId" type="text" placeholder="e.g. service_outlook" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <input id="cfgServiceId" type="text" placeholder="e.g. service_outlook" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Template ID *</label>
-            <input id="cfgTemplateId" type="text" placeholder="e.g. template_shift" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <input id="cfgTemplateId" type="text" placeholder="e.g. template_shift" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Reply-To Email</label>
-          <input id="cfgReplyTo" type="email" placeholder="darshit.raichura@ipathinfotech.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <input id="cfgReplyTo" type="email" placeholder="darshit.raichura@ipathinfotech.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         </div>
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 space-y-2">
           <div class="font-bold text-slate-800">Supported EmailJS Template Variables:</div>
@@ -1759,10 +1106,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
 
       <form onsubmit="handleSaveTeamLeader(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-        <input type="hidden" id="tlEditId">
+        <input type="hidden" id="tlEditId" />
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Team Leader Name *</label>
-          <input id="tlNameInput" type="text" required="" placeholder="e.g. Darshit Raichura" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs">
+          <input id="tlNameInput" type="text" required placeholder="e.g. Darshit Raichura" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs" />
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Assigned Scope *</label>
@@ -1775,7 +1122,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">TL PIN *</label>
-          <input id="tlPinInput" type="text" required="" minlength="4" placeholder="e.g. tl2026" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-mono">
+          <input id="tlPinInput" type="text" required minlength="4" placeholder="e.g. tl2026" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-mono" />
         </div>
         <div class="flex items-end">
           <button type="submit" id="tlSubmitBtn" class="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Add TL PIN</button>
@@ -1813,13 +1160,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Permanent Tool URL (Used in All Agent Emails)</label>
           <div class="flex gap-2">
-            <input id="cfgAppUrl" type="url" placeholder="https://ipath-outco-ot.netlify.app" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <input id="cfgAppUrl" type="url" placeholder="https://ipath-outco-ot.netlify.app" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             <button type="button" onclick="copyPermanentUrl()" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold">Copy</button>
           </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Header Logo Path / URL (Default: <code>./Ipath-500.jpg</code>)</label>
-          <input id="cfgLogoUrl" type="text" placeholder="./Ipath-500.jpg" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+          <input id="cfgLogoUrl" type="text" placeholder="./Ipath-500.jpg" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <p class="text-[11px] text-slate-500 mt-1">In preview, the built-in iPath SVG badge displays automatically. Once deployed with <code>Ipath-500.jpg</code> in the same folder—or if you paste a direct HTTPS logo URL here—your image loads automatically.</p>
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -1865,7 +1212,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Google Cloud OAuth 2.0 Web Client ID</label>
           <div class="flex gap-2">
-            <input id="cfgGcloudClientId" type="text" placeholder="1234567890-abcdefg.apps.googleusercontent.com" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono">
+            <input id="cfgGcloudClientId" type="text" placeholder="1234567890-abcdefg.apps.googleusercontent.com" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono" />
             <button type="button" onclick="saveGoogleCloudConfig()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Save ID</button>
           </div>
         </div>
@@ -1874,7 +1221,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div class="text-xs font-bold text-slate-800">Auto-Sync Changes to Google Drive</div>
             <div class="text-[11px] text-slate-500">Automatically updates <code>Ipath_Outco_OT_Live_Sync.json</code> whenever shifts or amendments change while signed in.</div>
           </div>
-          <input id="cfgGcloudAutoSync" type="checkbox" onchange="saveGoogleCloudConfig()" class="w-4 h-4 accent-blue-600">
+          <input id="cfgGcloudAutoSync" type="checkbox" onchange="saveGoogleCloudConfig()" class="w-4 h-4 accent-blue-600" />
         </label>
       </div>
 
@@ -1940,7 +1287,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <label class="p-4 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100 text-left space-y-1 transition cursor-pointer">
           <div class="text-xs font-extrabold text-emerald-900">📂 Choose Backup File (.json / .xlsx / .csv)</div>
           <div class="text-[11px] text-emerald-700">Import previously downloaded backup or payroll report.</div>
-          <input id="backupFileInput" type="file" accept=".json,.xlsx,.xls,.csv" onchange="handleBackupFileImport(event)" class="hidden">
+          <input id="backupFileInput" type="file" accept=".json,.xlsx,.xls,.csv" onchange="handleBackupFileImport(event)" class="hidden" />
         </label>
       </div>
 
@@ -1957,7 +1304,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- 9B. Bulk Upload Backdated Data Modal (.xlsx / .csv) -->
-  <div id="bulkUploadModal" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto hidden">
+  <div id="bulkUploadModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full my-8 p-6 space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div>
@@ -1999,7 +1346,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
           <label class="flex items-center gap-2 text-[11px] text-slate-700 font-medium cursor-pointer pt-0.5">
-            <input id="bulkUploadSkipDuplicates" type="checkbox" checked="" onchange="renderBulkUploadPreview()" class="w-3.5 h-3.5 accent-violet-600">
+            <input id="bulkUploadSkipDuplicates" type="checkbox" checked onchange="renderBulkUploadPreview()" class="w-3.5 h-3.5 accent-violet-600" />
             <span>Skip duplicate shifts (same Agent + Date + Shift Start already on portal)</span>
           </label>
         </div>
@@ -2008,15 +1355,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <!-- Step 3: File Picker -->
       <label class="block rounded-2xl border-2 border-dashed border-slate-300 hover:border-violet-400 bg-slate-50/70 hover:bg-violet-50/40 p-5 text-center cursor-pointer transition">
         <div class="text-2xl mb-1">📊</div>
-        <div id="bulkUploadFileLabel" class="text-xs sm:text-sm font-extrabold text-slate-800">Selected: Ipath_Outco_OT_Payroll_2026-12-04.xlsx</div>
+        <div id="bulkUploadFileLabel" class="text-xs sm:text-sm font-extrabold text-slate-800">Step 3 • Click to Select Your November Excel (.xlsx / .xls) or CSV File</div>
         <div class="text-[11px] text-slate-500 mt-1">Auto-matches Agent Name, Email, Date (DD/MM/YYYY), Requested By, Shift, Day Start, Day End &amp; Task Notes. Handles overnight shifts automatically.</div>
-        <input id="bulkUploadFileInput" type="file" accept=".xlsx,.xls,.csv" onchange="handleBulkUploadFile(event)" class="hidden">
+        <input id="bulkUploadFileInput" type="file" accept=".xlsx,.xls,.csv" onchange="handleBulkUploadFile(event)" class="hidden" />
       </label>
 
       <!-- Step 4: Preview Table -->
-      <div id="bulkUploadPreviewSection" class="space-y-3">
+      <div id="bulkUploadPreviewSection" class="hidden space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5">
-          <div id="bulkUploadSummaryText" class="text-xs font-extrabold text-emerald-950">7 shift(s) ready to upload (57.45h total OT)</div>
+          <div id="bulkUploadSummaryText" class="text-xs font-extrabold text-emerald-950"></div>
           <div class="text-[11px] text-emerald-800 font-semibold">🔇 Historical mode: 0 emails will be sent</div>
         </div>
 
@@ -2033,146 +1380,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <th class="py-2 px-3">Status</th>
               </tr>
             </thead>
-            <tbody id="bulkUploadPreviewBody" class="divide-y divide-slate-100 bg-white">
-          <tr class="hover:bg-violet-50/40">
-            <td class="py-2 px-3 font-bold tabular-nums">03/12/2026</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-slate-900">Rahul Makwana</div>
-              <div class="text-[10px] text-slate-500">rahul.makwana@ipathinfotech.com</div>
-            </td>
-            <td class="py-2 px-3 font-semibold text-indigo-800">Bretton Deere</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-emerald-700">23:01 GMT (03/12)</div><div class="text-[10px] text-slate-500">04:31 IST (04/12)</div>
-            </td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-rose-700">07:26 GMT (04/12)</div><div class="text-[10px] text-slate-500">12:56 IST (04/12)</div>
-            </td>
-            <td class="py-2 px-3 font-extrabold text-indigo-700 tabular-nums">8h 25m</td>
-            <td class="py-2 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ready</span>
-            </td>
-          </tr>
-        
-          <tr class="hover:bg-violet-50/40">
-            <td class="py-2 px-3 font-bold tabular-nums">03/12/2026</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-slate-900">Niraj Shah</div>
-              <div class="text-[10px] text-slate-500">niraj.shah@ipathinfotech.com</div>
-            </td>
-            <td class="py-2 px-3 font-semibold text-indigo-800">Bretton Deere</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-emerald-700">16:38 GMT (03/12)</div><div class="text-[10px] text-slate-500">22:08 IST (03/12)</div>
-            </td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-rose-700">00:33 GMT (04/12)</div><div class="text-[10px] text-slate-500">06:03 IST (04/12)</div>
-            </td>
-            <td class="py-2 px-3 font-extrabold text-indigo-700 tabular-nums">7h 55m</td>
-            <td class="py-2 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ready</span>
-            </td>
-          </tr>
-        
-          <tr class="hover:bg-violet-50/40">
-            <td class="py-2 px-3 font-bold tabular-nums">02/12/2026</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-slate-900">Darshit Raichura</div>
-              <div class="text-[10px] text-slate-500">darshit.raichura@ipathinfotech.com</div>
-            </td>
-            <td class="py-2 px-3 font-semibold text-indigo-800">Bretton Deere</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-emerald-700">22:57 GMT (02/12)</div><div class="text-[10px] text-slate-500">04:27 IST (03/12)</div>
-            </td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-rose-700">07:02 GMT (03/12)</div><div class="text-[10px] text-slate-500">12:32 IST (03/12)</div>
-            </td>
-            <td class="py-2 px-3 font-extrabold text-indigo-700 tabular-nums">8h 06m</td>
-            <td class="py-2 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ready</span>
-            </td>
-          </tr>
-        
-          <tr class="hover:bg-violet-50/40">
-            <td class="py-2 px-3 font-bold tabular-nums">02/12/2026</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-slate-900">Rahul Makwana</div>
-              <div class="text-[10px] text-slate-500">rahul.makwana@ipathinfotech.com</div>
-            </td>
-            <td class="py-2 px-3 font-semibold text-indigo-800">Bretton Deere</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-emerald-700">16:03 GMT (02/12)</div><div class="text-[10px] text-slate-500">21:33 IST (02/12)</div>
-            </td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-rose-700">00:57 GMT (03/12)</div><div class="text-[10px] text-slate-500">06:27 IST (03/12)</div>
-            </td>
-            <td class="py-2 px-3 font-extrabold text-indigo-700 tabular-nums">8h 55m</td>
-            <td class="py-2 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ready</span>
-            </td>
-          </tr>
-        
-          <tr class="hover:bg-violet-50/40">
-            <td class="py-2 px-3 font-bold tabular-nums">02/12/2026</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-slate-900">Harsh Patel</div>
-              <div class="text-[10px] text-slate-500">harsh.patel@ipathinfotech.com</div>
-            </td>
-            <td class="py-2 px-3 font-semibold text-indigo-800">Bretton Deere</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-emerald-700">16:00 GMT (02/12)</div><div class="text-[10px] text-slate-500">21:30 IST (02/12)</div>
-            </td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-rose-700">00:00 GMT (03/12)</div><div class="text-[10px] text-slate-500">05:30 IST (03/12)</div>
-            </td>
-            <td class="py-2 px-3 font-extrabold text-indigo-700 tabular-nums">8h 00m</td>
-            <td class="py-2 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ready</span>
-            </td>
-          </tr>
-        
-          <tr class="hover:bg-violet-50/40">
-            <td class="py-2 px-3 font-bold tabular-nums">01/12/2026</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-slate-900">Rahul Makwana</div>
-              <div class="text-[10px] text-slate-500">rahul.makwana@ipathinfotech.com</div>
-            </td>
-            <td class="py-2 px-3 font-semibold text-indigo-800">Bretton Deere</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-emerald-700">23:00 GMT (01/12)</div><div class="text-[10px] text-slate-500">04:30 IST (02/12)</div>
-            </td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-rose-700">07:00 GMT (02/12)</div><div class="text-[10px] text-slate-500">12:30 IST (02/12)</div>
-            </td>
-            <td class="py-2 px-3 font-extrabold text-indigo-700 tabular-nums">8h 00m</td>
-            <td class="py-2 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ready</span>
-            </td>
-          </tr>
-        
-          <tr class="hover:bg-violet-50/40">
-            <td class="py-2 px-3 font-bold tabular-nums">01/12/2026</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-slate-900">Niraj Shah</div>
-              <div class="text-[10px] text-slate-500">niraj.shah@ipathinfotech.com</div>
-            </td>
-            <td class="py-2 px-3 font-semibold text-indigo-800">Bretton Deere</td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-emerald-700">16:49 GMT (01/12)</div><div class="text-[10px] text-slate-500">22:19 IST (01/12)</div>
-            </td>
-            <td class="py-2 px-3">
-              <div class="font-bold text-rose-700">00:55 GMT (02/12)</div><div class="text-[10px] text-slate-500">06:25 IST (02/12)</div>
-            </td>
-            <td class="py-2 px-3 font-extrabold text-indigo-700 tabular-nums">8h 06m</td>
-            <td class="py-2 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Ready</span>
-            </td>
-          </tr>
-        </tbody>
+            <tbody id="bulkUploadPreviewBody" class="divide-y divide-slate-100 bg-white"></tbody>
           </table>
         </div>
 
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" onclick="closeBulkUploadModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button id="btnCommitBulkUpload" type="button" onclick="commitBulkUploadShifts()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:bg-slate-300 text-white text-xs font-extrabold shadow-sm transition">Uploading...</button>
+          <button id="btnCommitBulkUpload" type="button" onclick="commitBulkUploadShifts()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:bg-slate-300 text-white text-xs font-extrabold shadow-sm transition">
+            ⬆️ Upload Shifts to Live Portal
+          </button>
         </div>
       </div>
     </div>
@@ -2199,27 +1415,49 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </div>
 
   <!-- 10B. Agent Set / Change Personal PIN Modal (4-6 Digits Numeric) -->
-  <div id="agentChangePinModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+  <div id="agentChangePinModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 id="agentChangePinTitle" class="text-lg font-extrabold text-slate-900">Set Your Personal 4–6 Digit PIN</h3>
-          <p id="agentChangePinSubtitle" class="text-xs text-slate-500 mt-0.5">Welcome Darshit Raichura! Please replace your initial/reset PIN with your own private 4–6 digit number.</p>
+          <h3 id="agentChangePinTitle" class="text-lg font-extrabold text-slate-900">Set Your Personal PIN</h3>
+          <p id="agentChangePinSubtitle" class="text-xs text-slate-500 mt-0.5">Choose a private 4 to 6 digit numeric PIN for your shift terminal.</p>
         </div>
-        <button id="agentChangePinCloseX" type="button" onclick="closeAgentChangePinModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold hidden">✕</button>
+        <button id="agentChangePinCloseX" type="button" onclick="closeAgentChangePinModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
       </div>
       <form onsubmit="handleAgentChangePinSubmit(event)" class="space-y-3.5">
         <div>
           <label for="agentNewPinInput" class="block text-xs font-bold text-slate-700 mb-1">New Personal PIN (4–6 numbers) *</label>
-          <input id="agentNewPinInput" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" required="" autocomplete="off" placeholder="e.g. 4829" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest focus:ring-2 focus:ring-indigo-500 outline-none">
+          <input
+            id="agentNewPinInput"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{4,6}"
+            minlength="4"
+            maxlength="6"
+            required
+            autocomplete="off"
+            placeholder="e.g. 4829"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest focus:ring-2 focus:ring-indigo-500 outline-none"
+          />
         </div>
         <div>
           <label for="agentConfirmPinInput" class="block text-xs font-bold text-slate-700 mb-1">Confirm New PIN *</label>
-          <input id="agentConfirmPinInput" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" required="" autocomplete="off" placeholder="Re-enter your 4–6 digit PIN" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest focus:ring-2 focus:ring-indigo-500 outline-none">
+          <input
+            id="agentConfirmPinInput"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{4,6}"
+            minlength="4"
+            maxlength="6"
+            required
+            autocomplete="off"
+            placeholder="Re-enter your 4–6 digit PIN"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold tracking-widest focus:ring-2 focus:ring-indigo-500 outline-none"
+          />
         </div>
         <div id="agentChangePinError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700"></div>
         <div class="flex justify-end gap-2 pt-2">
-          <button id="agentChangePinCancelBtn" type="button" onclick="closeAgentChangePinModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 hidden">Cancel</button>
+          <button id="agentChangePinCancelBtn" type="button" onclick="closeAgentChangePinModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">Save Personal PIN</button>
         </div>
       </form>
@@ -2243,26 +1481,26 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="text-xs font-extrabold text-teal-950">Require Agent PIN Login on Agent Terminal</div>
           <div class="text-[11px] text-teal-800">When enabled, each agent signs in with their email + 4–6 digit PIN and can only view/punch their own shifts.</div>
         </div>
-        <input id="cfgRequireAgentLogin" type="checkbox" onchange="toggleRequireAgentLogin(this.checked)" class="w-4 h-4 accent-teal-600 shrink-0">
+        <input id="cfgRequireAgentLogin" type="checkbox" onchange="toggleRequireAgentLogin(this.checked)" class="w-4 h-4 accent-teal-600 shrink-0" />
       </label>
 
       <!-- Add / Set Custom Agent PIN -->
       <form onsubmit="handleAdminSaveAgentPin(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
         <div class="sm:col-span-3">
           <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Agent Name *</label>
-          <input id="apNameInput" type="text" required="" placeholder="Full Name" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs">
+          <input id="apNameInput" type="text" required placeholder="Full Name" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs" />
         </div>
         <div class="sm:col-span-4">
           <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Work Email *</label>
-          <input id="apEmailInput" type="email" required="" placeholder="name@ipathinfotech.com" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs">
+          <input id="apEmailInput" type="email" required placeholder="name@ipathinfotech.com" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs" />
         </div>
         <div class="sm:col-span-2">
           <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">4–6 Digit PIN *</label>
-          <input id="apPinInput" type="text" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" required="" placeholder="1234" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-mono font-bold">
+          <input id="apPinInput" type="text" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" required placeholder="1234" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-mono font-bold" />
         </div>
         <div class="sm:col-span-3 flex flex-col justify-end gap-1.5">
           <label class="flex items-center gap-1.5 text-[10px] font-semibold text-slate-600 cursor-pointer">
-            <input id="apForceChangeInput" type="checkbox" checked="" class="w-3.5 h-3.5 accent-indigo-600">
+            <input id="apForceChangeInput" type="checkbox" checked class="w-3.5 h-3.5 accent-indigo-600" />
             <span>Require new PIN on login</span>
           </label>
           <button type="submit" class="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Save / Reset PIN</button>
@@ -2407,6 +1645,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     let fbEnabled = false;
     let fbUnsubs = [];
     let initialLoadDone = false;
+    let fbPermissionRetried = false;
 
     // Google Cloud / Drive OAuth State
     let gcloudAccessToken = null;
@@ -2830,18 +2069,89 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       fbUnsubs = [];
     }
 
-    function handleCloudPermissionError(err) {
+    async function authenticateFirebase(forceReauth = false) {
+      if (!fbAuth) return null;
+      const rawToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+      const token = (typeof rawToken === 'string' && rawToken.trim().length > 0) ? rawToken.trim() : null;
+
+      // Always prioritize the environment's custom auth token BEFORE falling back to anonymous auth
+      if (token) {
+        try {
+          if (forceReauth || !fbAuth.currentUser || fbAuth.currentUser.isAnonymous) {
+            const cred = await signInWithCustomToken(fbAuth, token);
+            await cred.user.getIdToken(true);
+            return cred.user;
+          }
+          await fbAuth.currentUser.getIdToken(false);
+          return fbAuth.currentUser;
+        } catch (tokenErr) {
+          // If custom token expired or failed, try refreshing existing user or anonymous fallback
+          if (fbAuth.currentUser && !fbAuth.currentUser.isAnonymous) {
+            return fbAuth.currentUser;
+          }
+          const anonCred = await signInAnonymously(fbAuth);
+          return anonCred.user;
+        }
+      }
+
+      if (!fbAuth.currentUser || forceReauth) {
+        const anonCred = await signInAnonymously(fbAuth);
+        return anonCred.user;
+      }
+      return fbAuth.currentUser;
+    }
+
+    function switchToLocalModeFallback() {
+      clearCloudListeners();
+      fbEnabled = false;
+      document.getElementById('authSignInBanner')?.classList.add('hidden');
+      document.getElementById('agentAuthErrorState')?.classList.add('hidden');
+      loadLocalFallback();
+      initialLoadDone = true;
+      setSyncPill('local', 'Local Browser Mode');
+      applyBrandingUI();
+      renderAllViews();
+      showToast('Local Mode Active', 'Using local browser storage. Click the sync status pill anytime to reconnect.', 'info');
+    }
+
+    async function handleCloudPermissionError(err) {
       const code = err?.code || '';
-      const isPerm = code === 'permission-denied' || String(err?.message || '').includes('permission');
+      const msg = String(err?.message || '');
+      const isPerm = code === 'permission-denied' || code.startsWith('auth/') || msg.toLowerCase().includes('permission');
+
+      // On first permission error, silently re-authenticate with the custom token and retry once
+      if (isPerm && fbEnabled && fbAuth && !fbPermissionRetried) {
+        fbPermissionRetried = true;
+        try {
+          clearCloudListeners();
+          fbUser = await authenticateFirebase(true);
+          if (fbUser) {
+            subscribeCloudCollections();
+            return;
+          }
+        } catch (_) {}
+      }
+
       if (isPerm) {
-        setSyncPill('error', 'Sign-In Required');
+        setSyncPill('error', 'Cloud Auth Issue');
+        const detailEl = document.getElementById('authSignInBannerDetail');
+        if (detailEl) {
+          detailEl.innerHTML = code === 'permission-denied'
+            ? 'Live cloud sync was rejected (this happens if the preview token expired after being open a while, or if browser privacy settings block third-party storage). Try <strong>Retry Sync</strong>, refresh the main browser tab, or click <strong>Continue Locally</strong>.'
+            : `Cloud authentication returned <code>${escapeHtml(code || 'error')}</code>. Try <strong>Retry Sync</strong>, refresh the main browser tab, or click <strong>Continue Locally</strong>.`;
+        }
         document.getElementById('authSignInBanner')?.classList.remove('hidden');
         document.getElementById('agentLoadingState')?.classList.add('hidden');
-        document.getElementById('agentAuthErrorState')?.classList.remove('hidden');
-        document.getElementById('agentEmptyState')?.classList.add('hidden');
+
+        // Keep local fallback data visible so the portal remains usable
+        if (!initialLoadDone) {
+          loadLocalFallback();
+          initialLoadDone = true;
+          renderAllViews();
+        }
       } else {
         setSyncPill('error', 'Sync Issue — Retry');
-        showToast('Sync Warning', err?.message || 'Could not refresh live shifts. Click Sync Pill to retry.', 'warning');
+        showToast('Sync Warning', msg || 'Could not refresh live shifts. Click Sync Pill to retry.', 'warning');
       }
     }
 
@@ -2861,7 +2171,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           list.sort((a, b) => (b.shiftDate + b.scheduledStart).localeCompare(a.shiftDate + a.scheduledStart));
           records = list;
           initialLoadDone = true;
+          fbPermissionRetried = false;
           setSyncPill('live', 'Cloud Sync Live');
+          document.getElementById('authSignInBanner')?.classList.add('hidden');
           document.getElementById('agentLoadingState')?.classList.add('hidden');
           applyUrlAgentSelection();
           renderAllViews();
@@ -2972,45 +2284,45 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         fbAuth = getAuth(app);
         fbDb = getFirestore(app);
         fbEnabled = true;
+        fbPermissionRetried = false;
 
+        // Authenticate FIRST and await it BEFORE subscribing to any Firestore collection
+        fbUser = await authenticateFirebase(false);
+        if (fbUser) {
+          subscribeCloudCollections();
+        }
+
+        // Listen for subsequent auth changes only after initial authentication finishes
         onAuthStateChanged(fbAuth, (user) => {
-          if (user) {
+          if (user && (!fbUser || fbUser.uid !== user.uid)) {
             fbUser = user;
             subscribeCloudCollections();
           }
         });
-
-        const token = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-        if (token) {
-          try {
-            await signInWithCustomToken(fbAuth, token);
-          } catch (_) {
-            await signInAnonymously(fbAuth);
-          }
-        } else {
-          await signInAnonymously(fbAuth);
-        }
       } catch (err) {
         handleCloudPermissionError(err);
       }
     }
 
     async function retryCloudSync() {
-      if (!fbEnabled) {
+      if (!fbDb || !fbAuth) {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          await initCloudSync();
+          return;
+        }
         loadLocalFallback();
         renderAllViews();
         showToast('Refreshed', 'Reloaded local shift data.', 'info');
         return;
       }
+      fbEnabled = true;
+      fbPermissionRetried = false;
       setSyncPill('connecting', 'Reconnecting...');
       try {
-        if (fbAuth && !fbAuth.currentUser) {
-          await signInAnonymously(fbAuth);
-        }
-        if (fbAuth?.currentUser) {
-          fbUser = fbAuth.currentUser;
+        fbUser = await authenticateFirebase(true);
+        if (fbUser) {
           subscribeCloudCollections();
-          showToast('Cloud Sync Refreshed', 'Live shift data is up to date.', 'success');
+          showToast('Cloud Sync Refreshed', 'Re-authenticated and reconnected to live shift data.', 'success');
         }
       } catch (err) {
         handleCloudPermissionError(err);
@@ -4605,7 +3917,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
       }
       const base = sanitizePortalBaseUrl(rawBase);
-      const code = record.shortCode || record.id;
+      const code = record && (record.shortCode || record.id);
+      if (!code) return base;
       const sep = base.includes('?') ? '&' : '?';
       return `${base}${sep}a=${encodeURIComponent(code)}`;
     }
@@ -5212,6 +4525,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       // Reset runtime DOM state so the downloaded index.html always opens cleanly
       clone.querySelector('#agentView')?.classList.remove('hidden');
       clone.querySelector('#adminView')?.classList.add('hidden');
+      clone.querySelector('#agentLoginCard')?.classList.add('hidden');
+      clone.querySelector('#agentTerminalCard')?.classList.remove('hidden');
+      clone.querySelector('#agentSessionBar')?.classList.add('hidden');
+      clone.querySelector('#agentLoginPendingHint')?.classList.add('hidden');
       clone.querySelector('#agentWorkspace')?.classList.add('hidden');
       clone.querySelector('#agentLoadingState')?.classList.add('hidden');
       clone.querySelector('#agentAuthErrorState')?.classList.add('hidden');
@@ -6414,6 +5731,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       handleBrandLogoLoad,
       handleBrandLogoError,
       retryCloudSync,
+      switchToLocalModeFallback,
       switchView,
       requestConsoleAccess,
       closePinLoginModal,
@@ -6532,5 +5850,5 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       bootstrapApp();
     }
   </script>
-
-</body></html>
+</body>
+</html>
