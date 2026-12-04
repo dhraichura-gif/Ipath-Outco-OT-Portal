@@ -5778,4 +5778,91 @@
     }
   </script>
 </body>
-</html>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ipath Outco OT Detail — Agent Shift & OT Tracker</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- SheetJS for native Excel (.xlsx) Export & Backup Import -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+
+  <!-- EmailJS Browser SDK for Outlook / Email Automation -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Google Identity Services for Google Cloud / Drive Sync -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .mic-listening {
+      animation: pulseRing 1.3s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- ==================== TOP NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-slate-950 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Brand / Title with Official ipath INFOTECH Logo (Ipath-500.jpg + Exact Vector Match) -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="h-12 sm:h-14 min-w-[116px] max-w-[184px] rounded-xl bg-white px-3 py-1.5 flex items-center justify-center shadow-md border border-slate-700/60 shrink-0 overflow-hidden">
+          <img
+            id="brandLogoImg"
+            src="./Ipath-500.jpg"
+            alt="ipath INFOTECH Logo"
+            onload="this.classList.remove('hidden');var fb=document.getElementById('brandLogoFallback');if(fb){fb.classList.add('hidden');fb.classList.remove('flex');}"
+            onerror="this.classList.add('hidden');var fb=document.getElementById('brandLogoFallback');if(fb){fb.classList.remove('hidden');fb.classList.add('flex');}"
+            class="h-full w-auto max-w-[164px] object-contain"
+          />
+          <div id="brandLogoFallback" class="hidden items-center justify-center h-full">
+            <svg class="h-full w-auto max-w-[160px]" viewBox="0 0 500 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ipath INFOTECH">
+              <!-- Blue lowercase 'i' (dot + rounded stem) -->
+              <circle cx="42" cy="43" r="15.5" fill="#0063A7" />
+              <rect x="27" y="66" width="30" height="100" rx="15" fill="#0063A7" />
+
+              <!-- Charcoal lowercase 'p' (descender stem + circular bowl) -->
+              <rect x="70" y="66" width="30" height="146" rx="15" fill="#282828" />
+              <circle cx="126" cy="116" r="35.5" stroke="#282828" stroke-width="29" />
+
+              <!-- Charcoal lowercase 'a' (circular bowl + right stem) -->
+              <circle cx="236" cy="116" r="35.5" stroke="#282828" stroke-width="29" />
+              <rect x="259" y="66" width="30" height="100" rx="15" fill="#282828" />
+
+              <!-- Charcoal lowercase 't' (tall rounded stem with foot + crossbar) -->
+              <path d="M 32
