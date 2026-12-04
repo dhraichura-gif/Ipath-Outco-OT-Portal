@@ -167,6 +167,24 @@
     </div>
   </div>
 
+  <!-- Local Browser Mode Warning Banner (shown on external hosts like Render until Shared Cloud DB is baked in) -->
+  <div id="localModeWarningBanner" class="hidden bg-sky-50 border-b border-sky-200 text-sky-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-start sm:items-center gap-2.5">
+        <span class="text-lg">🌐</span>
+        <div>
+          <strong>Local Browser Mode (This Browser Only):</strong>
+          Updates made here are <strong>not shared across devices yet</strong>. Connect your free Shared Cloud Database once and re-upload <code>index.html</code> to Render so everyone shares one live portal.
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openSharedDbFromBanner()" class="px-3.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs shadow-sm transition">
+          🔥 Connect Shared Database (2-Min Setup)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Clock Simulator Active Banner -->
   <div id="simClockBanner" class="hidden bg-indigo-600 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-xs">
@@ -567,6 +585,10 @@
 
         <!-- Admin-Only Global Toolbar -->
         <div id="adminOnlyToolbar" class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="openSharedDbModal()" class="px-3 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+            <span>🔥</span><span>Live Shared DB (Render)</span>
+            <span id="sharedDbHeaderBadge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20">Setup</span>
+          </button>
           <button type="button" onclick="openGoogleCloudModal()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
             <span>☁️</span><span>Google Cloud Sync</span>
             <span id="gcloudHeaderBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] bg-white/20">Connected</span>
@@ -1512,6 +1534,111 @@
     </div>
   </div>
 
+  <!-- 10D. Shared Live Cloud Database Setup Modal (For Render / Team Deployment) -->
+  <div id="sharedDbModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full my-8 p-6 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">🔥 Live Shared Cloud Database (One Portal for Everyone)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Connect one free Firebase Firestore database so every agent, TL, and Admin on Render sees live changes in real time.</p>
+        </div>
+        <button type="button" onclick="closeSharedDbModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+
+      <!-- Current Connection Status -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
+            <span id="sharedDbStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span id="sharedDbStatusTitle">Checking database connection...</span>
+          </div>
+          <div id="sharedDbStatusDetail" class="text-[11px] text-slate-500">—</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnPushLocalToCloud" type="button" onclick="pushLocalDataToSharedCloud()" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+            ⬆️ Push Local Data to Cloud
+          </button>
+          <button id="btnDisconnectSharedDb" type="button" onclick="clearCustomFirebaseConfig()" class="hidden px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+            Disconnect
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Step Free Setup Guide -->
+      <div class="rounded-xl bg-orange-50/80 border border-orange-200 p-4 space-y-2.5 text-xs text-orange-950">
+        <div class="font-extrabold">2-Minute One-Time Setup (100% Free Firebase Spark Plan):</div>
+        <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+          <li>Open <strong>console.firebase.google.com</strong> → click <strong>Add project</strong> (e.g. <code>ipath-outco-ot</code>).</li>
+          <li>In the left sidebar, open <strong>Build → Authentication → Get started → Sign-in method</strong> → enable <strong>Anonymous</strong> → click <strong>Save</strong>.</li>
+          <li>Open <strong>Build → Firestore Database → Create database</strong> (Production mode) → open the <strong>Rules</strong> tab, paste the 6-line rules below, and click <strong>Publish</strong>:
+            <div class="mt-1.5 rounded-lg bg-slate-900 text-emerald-300 p-2.5 font-mono text-[11px] flex items-start justify-between gap-2">
+              <pre class="overflow-x-auto whitespace-pre">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/public/data/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}</pre>
+              <button type="button" onclick="copyFirestoreRulesSnippet()" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white text-[10px] font-sans font-bold shrink-0">📋 Copy Rules</button>
+            </div>
+          </li>
+          <li>Click <strong>⚙️ Project settings → Your apps → &lt;/&gt; (Web)</strong> → register app → copy the <code>firebaseConfig</code> snippet and paste it below.</li>
+        </ol>
+      </div>
+
+      <!-- Config Input Form -->
+      <form onsubmit="connectSharedFirebaseDb(event)" class="space-y-3">
+        <div>
+          <label for="cfgSharedFirebaseInput" class="block text-xs font-bold text-slate-700 mb-1">Paste Your Firebase <code>firebaseConfig</code> Snippet or JSON *</label>
+          <textarea
+            id="cfgSharedFirebaseInput"
+            rows="6"
+            required
+            placeholder='const firebaseConfig = {
+  apiKey: "AIzaSy...",
+  authDomain: "ipath-outco-ot.firebaseapp.com",
+  projectId: "ipath-outco-ot",
+  storageBucket: "ipath-outco-ot.firebasestorage.app",
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:abcdef123456"
+};'
+            class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:ring-2 focus:ring-orange-500 outline-none"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="cfgSharedAppId" class="block text-xs font-bold text-slate-700 mb-1">Shared Workspace ID</label>
+            <input id="cfgSharedAppId" type="text" value="ipath-outco-ot-portal" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono font-bold" />
+          </div>
+          <div>
+            <label for="cfgSharedRenderUrl" class="block text-xs font-bold text-slate-700 mb-1">Live Portal URL (for Agent Email Links)</label>
+            <input id="cfgSharedRenderUrl" type="url" placeholder="https://ipath-outco-ot-portal-1.onrender.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          </div>
+        </div>
+
+        <div id="sharedDbErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs font-bold text-rose-700"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-2 border-t border-slate-100">
+          <button
+            type="button"
+            onclick="downloadStandaloneHtml()"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition"
+          >
+            ⬇ Step 2: Download Connected index.html (For Render)
+          </button>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" onclick="closeSharedDbModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Close</button>
+            <button id="btnConnectSharedDb" type="submit" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">
+              🔌 Step 1: Connect &amp; Test Live DB
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- 11. Custom Confirmation Modal (Replaces Browser confirm()) -->
   <div id="confirmActionModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-6 space-y-4">
@@ -1543,6 +1670,15 @@
 
   <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[90vw] pointer-events-none"></div>
+
+  <!-- ==================== SHARED CLOUD DATABASE CONFIG (BAKED FOR RENDER / NETLIFY / INTRANET) ==================== -->
+  <script id="portal-cloud-config">
+    window.__PORTAL_SHARED_CONFIG__ = {
+      appId: "ipath-outco-ot-portal",
+      defaultPortalUrl: "",
+      firebaseConfig: null
+    };
+  </script>
 
   <!-- ==================== MAIN APPLICATION MODULE SCRIPT ==================== -->
   <script type="module">
@@ -1646,6 +1782,10 @@
     let fbUnsubs = [];
     let initialLoadDone = false;
     let fbPermissionRetried = false;
+    let activeCustomFirebaseConfig = null;
+    let customFirebaseAppId = 'ipath-outco-ot-portal';
+    let fbConnectionSource = 'none'; // 'custom' | 'sandbox' | 'none'
+    let pendingOpenSharedDbAfterAdminLogin = false;
 
     // Google Cloud / Drive OAuth State
     let gcloudAccessToken = null;
@@ -2006,18 +2146,318 @@
     // 5. FIREBASE CLOUD SYNC & LOCAL FALLBACK PERSISTENCE
     // =========================================================================
     const LOCAL_STORE_KEY = 'ipath_outco_ot_standalone_v3';
+    const CUSTOM_FB_STORAGE_KEY = 'ipath_outco_shared_firebase_v1';
 
-    function persistLocalFallback() {
+    function loadSavedCustomFirebaseConfig() {
       try {
-        localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify({
-          records,
-          emailLogs,
-          teamLeaders,
-          auditLogs,
-          agentPins,
-          settings
+        const raw = localStorage.getItem(CUSTOM_FB_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.firebaseConfig && parsed.firebaseConfig.apiKey && parsed.firebaseConfig.projectId) {
+          return parsed;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function persistCustomFirebaseConfig(firebaseConfig, appId, defaultPortalUrl = '') {
+      try {
+        if (!firebaseConfig) {
+          localStorage.removeItem(CUSTOM_FB_STORAGE_KEY);
+          return;
+        }
+        localStorage.setItem(CUSTOM_FB_STORAGE_KEY, JSON.stringify({
+          appId: appId || 'ipath-outco-ot-portal',
+          defaultPortalUrl: defaultPortalUrl || '',
+          firebaseConfig
         }));
       } catch (_) {}
+    }
+
+    function parseFirebaseConfigInput(rawText) {
+      const txt = String(rawText || '').trim();
+      if (!txt) return null;
+
+      // 1. Try direct JSON parse first
+      try {
+        const parsed = JSON.parse(txt);
+        if (parsed && parsed.apiKey && parsed.projectId) {
+          return parsed;
+        }
+      } catch (_) {}
+
+      // 2. Extract standard Firebase Web SDK fields safely from raw JS snippet
+      const allowedKeys = [
+        'apiKey',
+        'authDomain',
+        'projectId',
+        'storageBucket',
+        'messagingSenderId',
+        'appId',
+        'measurementId',
+        'databaseURL'
+      ];
+      const extracted = {};
+      const regex = /\b(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId|measurementId|databaseURL)\s*:\s*["']([^"']+)["']/g;
+      let match;
+      while ((match = regex.exec(txt)) !== null) {
+        if (allowedKeys.includes(match[1])) {
+          extracted[match[1]] = match[2].trim();
+        }
+      }
+      if (extracted.apiKey && extracted.projectId) {
+        return extracted;
+      }
+      return null;
+    }
+
+    function updateSharedDbUI() {
+      const dot = document.getElementById('sharedDbStatusDot');
+      const title = document.getElementById('sharedDbStatusTitle');
+      const detail = document.getElementById('sharedDbStatusDetail');
+      const hdrBadge = document.getElementById('sharedDbHeaderBadge');
+      const btnPush = document.getElementById('btnPushLocalToCloud');
+      const btnDisconnect = document.getElementById('btnDisconnectSharedDb');
+      const localBanner = document.getElementById('localModeWarningBanner');
+
+      const hasBaked = Boolean(window.__PORTAL_SHARED_CONFIG__?.firebaseConfig?.projectId);
+
+      if (fbEnabled && fbConnectionSource === 'custom' && activeCustomFirebaseConfig) {
+        localBanner?.classList.add('hidden');
+        if (hdrBadge) {
+          hdrBadge.textContent = hasBaked ? 'Live (Baked)' : 'Live (Download)';
+          hdrBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-400/25 text-emerald-100';
+        }
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        if (title) title.textContent = `Connected to Shared Cloud DB (${activeCustomFirebaseConfig.projectId})`;
+        if (detail) {
+          detail.textContent = hasBaked
+            ? `Workspace: ${fbAppId} • Baked into index.html — all users on this URL sync live.`
+            : `Workspace: ${fbAppId} • Connected on this browser. Click "Download Connected index.html" and re-upload to Render so ALL users sync live!`;
+        }
+        btnPush?.classList.remove('hidden');
+        btnDisconnect?.classList.remove('hidden');
+      } else if (fbEnabled && fbConnectionSource === 'sandbox') {
+        localBanner?.classList.add('hidden');
+        if (hdrBadge) {
+          hdrBadge.textContent = 'Preview DB';
+          hdrBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] bg-amber-300/25 text-amber-100';
+        }
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-500';
+        if (title) title.textContent = 'Connected to Gemini Preview Cloud (Temporary)';
+        if (detail) {
+          detail.textContent = 'Works inside Gemini Share, but will switch to Local Browser Mode on Render until you connect your own free Firebase config below and download index.html.';
+        }
+        btnPush?.classList.add('hidden');
+        btnDisconnect?.classList.add('hidden');
+      } else {
+        localBanner?.classList.remove('hidden');
+        if (hdrBadge) {
+          hdrBadge.textContent = 'Setup Needed';
+          hdrBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] bg-rose-400/30 text-white';
+        }
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        if (title) title.textContent = 'Local Browser Mode (Not Shared Across Devices)';
+        if (detail) {
+          detail.textContent = 'Each person currently sees only their own browser data. Paste your free Firebase config below to enable one shared portal for everyone.';
+        }
+        btnPush?.classList.add('hidden');
+        btnDisconnect?.classList.add('hidden');
+      }
+    }
+
+    function openSharedDbFromBanner() {
+      if (consoleSession && consoleSession.role === 'admin') {
+        openSharedDbModal();
+        return;
+      }
+      pendingOpenSharedDbAfterAdminLogin = true;
+      requestConsoleAccess();
+    }
+
+    function openSharedDbModal() {
+      const errEl = document.getElementById('sharedDbErrorBox');
+      errEl?.classList.add('hidden');
+      const inputEl = document.getElementById('cfgSharedFirebaseInput');
+      const appIdEl = document.getElementById('cfgSharedAppId');
+      const urlEl = document.getElementById('cfgSharedRenderUrl');
+
+      if (inputEl) {
+        inputEl.value = activeCustomFirebaseConfig
+          ? JSON.stringify(activeCustomFirebaseConfig, null, 2)
+          : '';
+      }
+      if (appIdEl) {
+        appIdEl.value = customFirebaseAppId || 'ipath-outco-ot-portal';
+      }
+      if (urlEl) {
+        const autoHost = (window.location.origin && /^https?:\/\//i.test(window.location.origin) && !window.location.origin.includes('googleusercontent') && !window.location.origin.includes('gemini.google'))
+          ? window.location.origin
+          : '';
+        urlEl.value = settings.appUrl || window.__PORTAL_SHARED_CONFIG__?.defaultPortalUrl || autoHost;
+      }
+      updateSharedDbUI();
+      document.getElementById('sharedDbModal').classList.remove('hidden');
+    }
+
+    function closeSharedDbModal() {
+      document.getElementById('sharedDbModal').classList.add('hidden');
+    }
+
+    function copyFirestoreRulesSnippet() {
+      const rules = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /artifacts/{appId}/public/data/{document=**} {\n      allow read, write: if request.auth != null;\n    }\n  }\n}`;
+      if (copyTextToClipboard(rules)) {
+        showToast('Firestore Rules Copied', 'Paste into Firebase Console → Firestore Database → Rules → Publish.', 'success');
+      }
+    }
+
+    async function connectSharedFirebaseDb(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('sharedDbErrorBox');
+      const btn = document.getElementById('btnConnectSharedDb');
+      errEl.classList.add('hidden');
+
+      const rawText = document.getElementById('cfgSharedFirebaseInput').value;
+      const parsedCfg = parseFirebaseConfigInput(rawText);
+      const workspaceId = String(document.getElementById('cfgSharedAppId').value || 'ipath-outco-ot-portal').trim().replace(/[^a-zA-Z0-9_-]/g, '-');
+      const portalUrl = String(document.getElementById('cfgSharedRenderUrl').value || '').trim();
+
+      if (!parsedCfg || !parsedCfg.apiKey || !parsedCfg.projectId) {
+        errEl.textContent = 'Could not read a valid Firebase config. Make sure apiKey and projectId are included.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Connecting...';
+
+      try {
+        clearCloudListeners();
+        const appName = `portal_shared_${Date.now()}`;
+        const customApp = initializeApp(parsedCfg, appName);
+        const customAuth = getAuth(customApp);
+        const customDb = getFirestore(customApp);
+
+        const cred = await signInAnonymously(customAuth);
+        if (!cred?.user) {
+          throw new Error('Anonymous sign-in did not return a user.');
+        }
+
+        // Verify Firestore rules allow reading the shared workspace path
+        await getDocs(collection(customDb, 'artifacts', workspaceId, 'public', 'data', 'shifts'));
+
+        // Switch live handles to the newly verified shared database
+        fbAuth = customAuth;
+        fbDb = customDb;
+        fbUser = cred.user;
+        fbAppId = workspaceId;
+        fbEnabled = true;
+        fbConnectionSource = 'custom';
+        activeCustomFirebaseConfig = parsedCfg;
+        customFirebaseAppId = workspaceId;
+        fbPermissionRetried = false;
+
+        persistCustomFirebaseConfig(parsedCfg, workspaceId, portalUrl);
+        if (portalUrl) {
+          await saveAppSettings({ appUrl: portalUrl });
+        }
+
+        subscribeCloudCollections();
+        updateSharedDbUI();
+        showToast(
+          'Shared Cloud Database Connected!',
+          'Now click "Step 2: Download Connected index.html" and upload it to Render so all team members sync live!',
+          'success',
+          7000
+        );
+      } catch (err) {
+        const code = err?.code || '';
+        let friendly = err?.message || 'Connection failed.';
+        if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed' || code === 'auth/admin-restricted-operation') {
+          friendly = 'Anonymous Sign-In is not enabled yet in your Firebase project. Go to Firebase Console → Build → Authentication → Sign-in method → enable "Anonymous" → Save, then click Connect again.';
+        } else if (code === 'permission-denied') {
+          friendly = 'Firestore Rules rejected access. Copy the 6-line Rules above into Firebase Console → Firestore Database → Rules → Publish, then click Connect again.';
+        }
+        errEl.textContent = friendly;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔌 Step 1: Connect & Test Live DB';
+      }
+    }
+
+    async function pushLocalDataToSharedCloud() {
+      if (!fbEnabled || !fbDb || !fbUser || fbConnectionSource !== 'custom') {
+        showToast('Connect First', 'Connect your Shared Cloud Database before pushing local data.', 'warning');
+        return;
+      }
+
+      let localData = null;
+      try {
+        const raw = localStorage.getItem(LOCAL_STORE_KEY);
+        if (raw) localData = JSON.parse(raw);
+      } catch (_) {}
+
+      const localShifts = Array.isArray(localData?.records) ? localData.records : [];
+      const localTLs = Array.isArray(localData?.teamLeaders) ? localData.teamLeaders : [];
+      const localPins = Array.isArray(localData?.agentPins) ? localData.agentPins : [];
+      const localAudits = Array.isArray(localData?.auditLogs) ? localData.auditLogs : [];
+
+      if (!localShifts.length && !localTLs.length && !localPins.length) {
+        showToast('Nothing Local to Push', 'No separate local browser records were found on this device.', 'info');
+        return;
+      }
+
+      const ok = await showConfirmModal(
+        'Push Local Browser Data to Shared Cloud?',
+        `Upload ${localShifts.length} local shift(s), ${localTLs.length} TL PIN(s), ${localPins.length} Agent PIN(s), and ${localAudits.length} audit log(s) into the live shared database so everyone can see them?`
+      );
+      if (!ok) return;
+
+      for (const r of localShifts) {
+        await saveShiftRecord(r);
+      }
+      for (const tl of localTLs) {
+        await saveTeamLeaderRecord(tl);
+      }
+      for (const ap of localPins) {
+        await saveAgentPinRecord(ap);
+      }
+      for (const aud of localAudits) {
+        if (!auditLogs.some((x) => x.id === aud.id)) {
+          await saveAuditLogRecord(aud);
+        }
+      }
+      if (localData?.settings) {
+        await saveAppSettings({
+          publicKey: localData.settings.publicKey || settings.publicKey,
+          serviceId: localData.settings.serviceId || settings.serviceId,
+          templateId: localData.settings.templateId || settings.templateId,
+          replyTo: localData.settings.replyTo || settings.replyTo,
+          appUrl: settings.appUrl || localData.settings.appUrl || ''
+        });
+      }
+
+      showToast('Local Data Synced to Cloud', `Uploaded ${localShifts.length} shift(s) to your live shared database!`, 'success');
+    }
+
+    async function clearCustomFirebaseConfig() {
+      const ok = await showConfirmModal(
+        'Disconnect Shared Database?',
+        'This will disconnect the custom Firebase override in this browser.'
+      );
+      if (!ok) return;
+      persistCustomFirebaseConfig(null);
+      activeCustomFirebaseConfig = null;
+      if (window.__PORTAL_SHARED_CONFIG__) {
+        window.__PORTAL_SHARED_CONFIG__.firebaseConfig = null;
+      }
+      clearCloudListeners();
+      fbEnabled = false;
+      fbConnectionSource = 'none';
+      closeSharedDbModal();
+      await initCloudSync();
+      showToast('Disconnected', 'Custom shared database override cleared.', 'info');
     }
 
     function loadLocalFallback() {
@@ -2034,6 +2474,19 @@
           settings = { ...settings, ...parsed.settings };
           if (settings.logoUrl === './Ipath-200.jpg') settings.logoUrl = './Ipath-500.jpg';
         }
+      } catch (_) {}
+    }
+
+    function persistLocalFallback() {
+      try {
+        localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify({
+          records,
+          emailLogs,
+          teamLeaders,
+          auditLogs,
+          agentPins,
+          settings
+        }));
       } catch (_) {}
     }
 
@@ -2104,11 +2557,13 @@
     function switchToLocalModeFallback() {
       clearCloudListeners();
       fbEnabled = false;
+      fbConnectionSource = 'none';
       document.getElementById('authSignInBanner')?.classList.add('hidden');
       document.getElementById('agentAuthErrorState')?.classList.add('hidden');
       loadLocalFallback();
       initialLoadDone = true;
       setSyncPill('local', 'Local Browser Mode');
+      updateSharedDbUI();
       applyBrandingUI();
       renderAllViews();
       showToast('Local Mode Active', 'Using local browser storage. Click the sync status pill anytime to reconnect.', 'info');
@@ -2173,6 +2628,7 @@
           initialLoadDone = true;
           fbPermissionRetried = false;
           setSyncPill('live', 'Cloud Sync Live');
+          updateSharedDbUI();
           document.getElementById('authSignInBanner')?.classList.add('hidden');
           document.getElementById('agentLoadingState')?.classList.add('hidden');
           applyUrlAgentSelection();
@@ -2255,14 +2711,51 @@
       const loadingEl = document.getElementById('agentLoadingState');
       const emptyEl = document.getElementById('agentEmptyState');
 
-      const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
-      fbAppId = (typeof __app_id !== 'undefined' && __app_id) ? String(__app_id) : 'default-app-id';
+      // Priority 1: Baked Shared Cloud Config inside index.html (for Render / Netlify / Intranet)
+      const bakedShared = window.__PORTAL_SHARED_CONFIG__?.firebaseConfig?.apiKey
+        ? window.__PORTAL_SHARED_CONFIG__
+        : null;
 
-      if (!rawConfig) {
+      // Priority 2: Admin-saved custom Shared Cloud Config on this browser
+      const savedShared = !bakedShared ? loadSavedCustomFirebaseConfig() : null;
+
+      // Priority 3: Gemini Preview Sandbox built-in Firebase config
+      const rawSandboxConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+
+      let chosenConfig = null;
+      let chosenSource = 'none';
+
+      if (bakedShared) {
+        chosenConfig = bakedShared.firebaseConfig;
+        fbAppId = bakedShared.appId || 'ipath-outco-ot-portal';
+        customFirebaseAppId = fbAppId;
+        activeCustomFirebaseConfig = chosenConfig;
+        chosenSource = 'custom';
+        if (bakedShared.defaultPortalUrl && !settings.appUrl) {
+          settings.appUrl = bakedShared.defaultPortalUrl;
+        }
+      } else if (savedShared) {
+        chosenConfig = savedShared.firebaseConfig;
+        fbAppId = savedShared.appId || 'ipath-outco-ot-portal';
+        customFirebaseAppId = fbAppId;
+        activeCustomFirebaseConfig = chosenConfig;
+        chosenSource = 'custom';
+        if (savedShared.defaultPortalUrl && !settings.appUrl) {
+          settings.appUrl = savedShared.defaultPortalUrl;
+        }
+      } else if (rawSandboxConfig) {
+        chosenConfig = typeof rawSandboxConfig === 'string' ? JSON.parse(rawSandboxConfig) : rawSandboxConfig;
+        fbAppId = (typeof __app_id !== 'undefined' && __app_id) ? String(__app_id) : 'default-app-id';
+        chosenSource = 'sandbox';
+      }
+
+      if (!chosenConfig) {
         fbEnabled = false;
+        fbConnectionSource = 'none';
         loadLocalFallback();
         initialLoadDone = true;
         setSyncPill('local', 'Local Browser Mode');
+        updateSharedDbUI();
         if (loadingEl) loadingEl.classList.add('hidden');
         if (emptyEl) emptyEl.classList.remove('hidden');
         if (settings.publicKey && window.emailjs) {
@@ -2279,18 +2772,27 @@
         if (emptyEl) emptyEl.classList.add('hidden');
         setSyncPill('connecting', 'Connecting...');
 
-        const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
-        const app = initializeApp(firebaseConfig);
+        const app = chosenSource === 'custom'
+          ? initializeApp(chosenConfig, `portal_boot_${Date.now()}`)
+          : initializeApp(chosenConfig);
         fbAuth = getAuth(app);
         fbDb = getFirestore(app);
         fbEnabled = true;
+        fbConnectionSource = chosenSource;
         fbPermissionRetried = false;
 
         // Authenticate FIRST and await it BEFORE subscribing to any Firestore collection
-        fbUser = await authenticateFirebase(false);
+        if (chosenSource === 'custom') {
+          const cred = await signInAnonymously(fbAuth);
+          fbUser = cred.user;
+        } else {
+          fbUser = await authenticateFirebase(false);
+        }
+
         if (fbUser) {
           subscribeCloudCollections();
         }
+        updateSharedDbUI();
 
         // Listen for subsequent auth changes only after initial authentication finishes
         onAuthStateChanged(fbAuth, (user) => {
@@ -2306,20 +2808,25 @@
 
     async function retryCloudSync() {
       if (!fbDb || !fbAuth) {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        const hasAnyCloud = Boolean(
+          window.__PORTAL_SHARED_CONFIG__?.firebaseConfig?.apiKey ||
+          loadSavedCustomFirebaseConfig() ||
+          (typeof __firebase_config !== 'undefined' && __firebase_config)
+        );
+        if (hasAnyCloud) {
           await initCloudSync();
           return;
         }
-        loadLocalFallback();
-        renderAllViews();
-        showToast('Refreshed', 'Reloaded local shift data.', 'info');
+        openSharedDbFromBanner();
         return;
       }
       fbEnabled = true;
       fbPermissionRetried = false;
       setSyncPill('connecting', 'Reconnecting...');
       try {
-        fbUser = await authenticateFirebase(true);
+        fbUser = fbConnectionSource === 'custom'
+          ? (await signInAnonymously(fbAuth)).user
+          : await authenticateFirebase(true);
         if (fbUser) {
           subscribeCloudCollections();
           showToast('Cloud Sync Refreshed', 'Re-authenticated and reconnected to live shift data.', 'success');
@@ -2580,6 +3087,10 @@
         closePinLoginModal();
         switchView('admin');
         showToast('Admin Console Unlocked', `Signed in as ${consoleSession.name}.`, 'success');
+        if (pendingOpenSharedDbAfterAdminLogin) {
+          pendingOpenSharedDbAfterAdminLogin = false;
+          openSharedDbModal();
+        }
         return;
       }
 
@@ -4522,6 +5033,21 @@
 
     function downloadStandaloneHtml() {
       const clone = document.documentElement.cloneNode(true);
+
+      // Bake Shared Cloud DB Config directly into the downloaded index.html so ALL Render users share one live database
+      const sharedCfgToBake = activeCustomFirebaseConfig || window.__PORTAL_SHARED_CONFIG__?.firebaseConfig || null;
+      const appIdToBake = customFirebaseAppId || window.__PORTAL_SHARED_CONFIG__?.appId || 'ipath-outco-ot-portal';
+      const defaultUrlToBake = (settings.appUrl || document.getElementById('cfgSharedRenderUrl')?.value || window.__PORTAL_SHARED_CONFIG__?.defaultPortalUrl || '').trim();
+      const cfgScriptEl = clone.querySelector('#portal-cloud-config');
+      if (cfgScriptEl) {
+        const bakedObj = {
+          appId: appIdToBake,
+          defaultPortalUrl: defaultUrlToBake,
+          firebaseConfig: sharedCfgToBake
+        };
+        cfgScriptEl.textContent = `\n    window.__PORTAL_SHARED_CONFIG__ = ${JSON.stringify(bakedObj, null, 2)};\n  `;
+      }
+
       // Reset runtime DOM state so the downloaded index.html always opens cleanly
       clone.querySelector('#agentView')?.classList.remove('hidden');
       clone.querySelector('#adminView')?.classList.add('hidden');
@@ -4533,6 +5059,7 @@
       clone.querySelector('#agentLoadingState')?.classList.add('hidden');
       clone.querySelector('#agentAuthErrorState')?.classList.add('hidden');
       clone.querySelector('#authSignInBanner')?.classList.add('hidden');
+      clone.querySelector('#localModeWarningBanner')?.classList.add('hidden');
       clone.querySelector('#simClockBanner')?.classList.add('hidden');
       clone.querySelector('#dayEndGuardrailToast')?.classList.add('hidden');
       clone.querySelectorAll('[id$="Modal"]').forEach((el) => el.classList.add('hidden'));
@@ -4557,158 +5084,37 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Downloaded index.html', 'Clean deployment-ready index.html saved. Place Ipath-500.jpg in the same folder when hosting.', 'success');
+
+      if (sharedCfgToBake) {
+        showToast(
+          'Downloaded Live Shared index.html!',
+          `Baked Firebase project "${sharedCfgToBake.projectId}" inside index.html. Deploy this file to Render and everyone will sync live!`,
+          'success',
+          7000
+        );
+      } else {
+        showToast(
+          'Downloaded index.html (No Shared DB Yet)',
+          'Connect your free Firebase config in Admin Console → 🔥 Live Shared DB (Render) before uploading to Render so all users share data.',
+          'warning',
+          7000
+        );
+      }
     }
 
     // =========================================================================
-    // 14. FILTERED CSV & NATIVE EXCEL (.XLSX) PAYROLL EXPORTS
+    // 14. FILTERED CSV & 3-TAB EXCEL (.XLSX) PAYROLL EXPORTS
     // =========================================================================
-    function buildPayrollExportRows(list) {
-      let totalScheduledHours = 0;
-      let totalHours = 0;
-      const rows = list.map((r) => {
-        const scheduledHrs = calculateScheduledShiftHours(r);
-        const hrs = calculateHoursInfo(r.dayStartTime, r.dayEndTime);
-        totalScheduledHours += scheduledHrs;
-        totalHours += hrs.decimal;
-        return {
-          'Agent': r.agentName,
-          'Email': r.agentEmail,
-          'Requested By': r.requestedBy,
-          'Date (DD/MM/YYYY)': toDDMMYYYY(r.shiftDate),
-          'Shift': r.shiftLabel || `${r.scheduledStart} - ${r.scheduledEnd} UK`,
-          'Shift Hours': scheduledHrs,
-          'Day Start (GMT)': formatFullTimestampGMT(r.dayStartTime),
-          'Day Start (IST)': formatFullTimestampIST(r.dayStartTime),
-          'Day End (GMT)': formatFullTimestampGMT(r.dayEndTime),
-          'Day End (IST)': formatFullTimestampIST(r.dayEndTime),
-          'Calculated OT Hours': hrs.label,
-          'OT Hours Decimal': hrs.decimal,
-          'Status': getShiftStatus(r).label,
-          'Task Notes': r.taskDescription,
-          'Last Amended By': r.amendedBy || '',
-          'Last Amended At (GMT)': r.amendedAt ? formatFullTimestampGMT(r.amendedAt) : '',
-          'Manual Amendment Reason': r.amendmentReason || ''
-        };
-      });
-
-      rows.push({
-        'Agent': 'PAYROLL SUMMARY TOTAL',
-        'Email': `${list.length} Shift(s)`,
-        'Requested By': '',
-        'Date (DD/MM/YYYY)': '',
-        'Shift': '',
-        'Shift Hours': Number(totalScheduledHours.toFixed(2)),
-        'Day Start (GMT)': '',
-        'Day Start (IST)': '',
-        'Day End (GMT)': '',
-        'Day End (IST)': '',
-        'Calculated OT Hours': `${totalHours.toFixed(2)} hrs`,
-        'OT Hours Decimal': Number(totalHours.toFixed(2)),
-        'Status': '',
-        'Task Notes': '',
-        'Last Amended By': '',
-        'Last Amended At (GMT)': '',
-        'Manual Amendment Reason': ''
-      });
-
-      return rows;
-    }
-
-    function buildClientBillingRows(list) {
-      const getDayOfWeekName = (isoDate) => {
-        if (!isoDate) return '';
-        const [y, m, d] = String(isoDate).slice(0, 10).split('-').map(Number);
-        if (!y || !m || !d) return '';
-        return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long' })
-          .format(new Date(Date.UTC(y, m - 1, d)));
-      };
-
-      return list.map((r) => {
-        // Always use scheduled Shift 1 / Shift 2 / Adhoc UK times & hours for Client Billing
-        const { startDt, endDt } = getScheduledDateTimes(r);
-        const ukStart = formatInTimezone(startDt, 'UTC').slice(0, 5);
-        const ukEnd = formatInTimezone(endDt, 'UTC').slice(0, 5);
-        const quantity = calculateScheduledShiftHours(r);
-
-        const req = r.requestedBy || 'Client';
-        const taskRaw = String(r.taskDescription || '').trim();
-        const taskLower = taskRaw.toLowerCase();
-        let comments = '';
-        if (taskLower === 'winter ops cover + awaiting data') {
-          comments = `Approved by ${req} to provide Winter Ops cover and to work on Awaiting Data`;
-        } else if (taskLower === 'winter ops cover') {
-          comments = `Approved by ${req} to provide Winter Ops cover`;
-        } else if (taskLower === 'awaiting data') {
-          comments = `Approved by ${req} to work on Awaiting Data`;
-        } else if (taskRaw) {
-          comments = `Approved by ${req} for ${taskRaw}`;
-        } else {
-          comments = `Approved by ${req} for OT cover`;
-        }
-
-        return {
-          'OT Date': toDDMMYYYY(r.shiftDate),
-          'OT Day': getDayOfWeekName(r.shiftDate),
-          'Time': `${ukStart} to ${ukEnd}`,
-          'Quantity': quantity,
-          'OT By': r.agentName || '',
-          'Comments': comments,
-          'Unit': 'Hours',
-          'Rate': ''
-        };
-      });
-    }
-
-    function buildHrReportRows(list) {
-      const getDayOfWeekName = (isoDate) => {
-        if (!isoDate) return '';
-        const [y, m, d] = String(isoDate).slice(0, 10).split('-').map(Number);
-        if (!y || !m || !d) return '';
-        return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long' })
-          .format(new Date(Date.UTC(y, m - 1, d)));
-      };
-
-      const rows = list.map((r) => {
-        // Always use scheduled Shift 1 / Shift 2 / Adhoc times (IST & UK) and scheduled hours
-        const { startDt, endDt } = getScheduledDateTimes(r);
-
-        // Use createdAt date if logged on or before the shift date; fall back to shiftDate for backdated uploads
-        let requestReceivedDate = toDDMMYYYY(r.shiftDate);
-        if (r.createdAt) {
-          const createdIso = String(r.createdAt).slice(0, 10);
-          if (createdIso && r.shiftDate && createdIso <= r.shiftDate) {
-            requestReceivedDate = toDDMMYYYY(createdIso);
-          }
-        }
-
-        const istStart = formatInTimezone(startDt, 'Asia/Kolkata').slice(0, 5);
-        const istEnd = formatInTimezone(endDt, 'Asia/Kolkata').slice(0, 5);
-        const ukStart = formatInTimezone(startDt, 'UTC').slice(0, 5);
-        const ukEnd = formatInTimezone(endDt, 'UTC').slice(0, 5);
-        const totalHours = calculateScheduledShiftHours(r);
-
-        return {
-          'Request received From': r.requestedBy || '',
-          'Request received date': requestReceivedDate,
-          'Name': r.agentName || '',
-          'Date of OT UK': toDDMMYYYY(r.shiftDate),
-          'Day': getDayOfWeekName(r.shiftDate),
-          'IST Time': `${istStart} to ${istEnd}`,
-          'UK Time': `${ukStart} to ${ukEnd}`,
-          'Total Hours': totalHours,
-          'Task Worked On': r.taskDescription || '',
-          'Date of OT IST': formatDateInTimezone(startDt, 'Asia/Kolkata')
-        };
-      });
-
-      return rows;
-    }
-
     function downloadCSVFile(headers, rows, filename) {
-      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const csv = [headers.map(esc).join(','), ...rows.map((r) => r.map(esc).join(','))].join('\r\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const escapeCell = (val) => {
+        const s = String(val === null || val === undefined ? '' : val);
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = [headers.map(escapeCell).join(',')];
+      for (const row of rows) {
+        lines.push(row.map(escapeCell).join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -4722,102 +5128,291 @@
     function exportFilteredCSV() {
       const list = getFilteredRosterRecords();
       if (!list.length) {
-        showToast('Nothing to Export', 'No shifts match your active filters.', 'warning');
+        showToast('Nothing to Export', 'No shifts match the current roster filters.', 'warning');
         return;
       }
-      const objs = buildPayrollExportRows(list);
-      const headers = Object.keys(objs[0]);
-      const rows = objs.map((o) => headers.map((h) => o[h]));
+
+      const headers = [
+        'Date (DD/MM/YYYY)',
+        'Agent',
+        'Email',
+        'Requested By',
+        'Shift',
+        'Shift Hours',
+        'Day Start (GMT)',
+        'Day Start (IST)',
+        'Day End (GMT)',
+        'Day End (IST)',
+        'Hours Spent',
+        'Decimal Hours',
+        'Status',
+        'Task Notes',
+        'Manual Amendment Reason',
+        'Last Amended By'
+      ];
+
+      let totalScheduledHrs = 0;
+      let totalDecimalHrs = 0;
+
+      const rows = list.map((r) => {
+        const st = getShiftStatus(r);
+        const hrs = calculateHoursInfo(r.dayStartTime, r.dayEndTime);
+        const schedHrs = calculateScheduledShiftHours(r);
+        totalScheduledHrs += schedHrs;
+        totalDecimalHrs += hrs.decimal;
+        return [
+          toDDMMYYYY(r.shiftDate),
+          r.agentName,
+          r.agentEmail,
+          r.requestedBy,
+          r.shiftLabel,
+          schedHrs,
+          r.dayStartTime ? formatFullTimestampGMT(r.dayStartTime) : '',
+          r.dayStartTime ? formatFullTimestampIST(r.dayStartTime) : '',
+          r.dayEndTime ? formatFullTimestampGMT(r.dayEndTime) : '',
+          r.dayEndTime ? formatFullTimestampIST(r.dayEndTime) : '',
+          hrs.label,
+          hrs.decimal,
+          st.label,
+          r.taskDescription,
+          r.amendmentReason || '',
+          r.amendedBy || ''
+        ];
+      });
+
+      rows.push([
+        'PAYROLL SUMMARY',
+        `${list.length} Shift(s)`,
+        '',
+        '',
+        'TOTAL',
+        Number(totalScheduledHrs.toFixed(2)),
+        '',
+        '',
+        '',
+        '',
+        '',
+        Number(totalDecimalHrs.toFixed(2)),
+        '',
+        '',
+        '',
+        ''
+      ]);
+
       downloadCSVFile(headers, rows, `Ipath_Outco_OT_Report_${getTodayIsoString()}.csv`);
-      showToast('CSV Exported', `Exported ${list.length} shift(s) with payroll summary row.`, 'success');
+      showToast('CSV Exported', `Exported ${list.length} shift(s) to CSV.`, 'success');
     }
 
-    function buildPayrollWorkbook(fullAll = false) {
-      const list = fullAll ? records : getFilteredRosterRecords();
+    function buildClientBillingComment(r) {
+      const req = String(r.requestedBy || 'Bretton Deere').trim();
+      const task = String(r.taskDescription || '').trim();
+      if (/winter\s*ops.*awaiting\s*data|awaiting\s*data.*winter\s*ops/i.test(task)) {
+        return `Approved by ${req} to provide Winter Ops cover and to work on Awaiting Data`;
+      }
+      if (/winter\s*ops/i.test(task)) {
+        return `Approved by ${req} to provide Winter Ops cover`;
+      }
+      if (/awaiting\s*data/i.test(task)) {
+        return `Approved by ${req} to work on Awaiting Data`;
+      }
+      return `Approved by ${req} for ${task || 'Winter Ops cover'}`;
+    }
+
+    function buildPayrollWorkbook(allRecords = false) {
+      const list = allRecords ? getVisibleRecordsForSession() : getFilteredRosterRecords();
       const wb = XLSX.utils.book_new();
 
-      // Tab 1: OT Shift Report (with Shift Hours right after Shift)
-      const payrollRows = buildPayrollExportRows(list);
-      const ws1 = XLSX.utils.json_to_sheet(payrollRows);
-      ws1['!cols'] = [
-        { wch: 22 }, { wch: 30 }, { wch: 18 }, { wch: 16 }, { wch: 24 },
-        { wch: 12 }, { wch: 22 }, { wch: 22 }, { wch: 22 }, { wch: 22 },
-        { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 32 }, { wch: 20 },
-        { wch: 22 }, { wch: 32 }
+      // ---------------------------------------------------------------------
+      // TAB 1: OT Shift Report (with Shift Hours right after Shift)
+      // ---------------------------------------------------------------------
+      const otHeaders = [
+        'Date (DD/MM/YYYY)',
+        'Agent',
+        'Email',
+        'Requested By',
+        'Shift',
+        'Shift Hours',
+        'Day Start (GMT)',
+        'Day Start (IST)',
+        'Day End (GMT)',
+        'Day End (IST)',
+        'Hours Spent',
+        'Decimal Hours',
+        'Status',
+        'Task Notes',
+        'Manual Amendment Reason',
+        'Last Amended By'
       ];
-      XLSX.utils.book_append_sheet(wb, ws1, 'OT Shift Report');
+      const otRows = [otHeaders];
+      let sumSchedHrs = 0;
+      let sumActualHrs = 0;
 
-      // Tab 2: Client Billing (Exact 8-column Client Upload Template with empty Rate & AutoFilter)
-      const billingRows = buildClientBillingRows(list);
-      const ws2 = XLSX.utils.json_to_sheet(billingRows.length ? billingRows : [{
-        'OT Date': '',
-        'OT Day': '',
-        'Time': '',
-        'Quantity': '',
-        'OT By': '',
-        'Comments': '',
-        'Unit': '',
-        'Rate': ''
-      }]);
-      ws2['!cols'] = [
-        { wch: 14 }, { wch: 13 }, { wch: 16 }, { wch: 12 },
-        { wch: 22 }, { wch: 48 }, { wch: 10 }, { wch: 12 }
-      ];
-      if (ws2['!ref']) {
-        ws2['!autofilter'] = { ref: ws2['!ref'] };
-      }
-      XLSX.utils.book_append_sheet(wb, ws2, 'Client Billing');
+      for (const r of list) {
+        const st = getShiftStatus(r);
+        const hrs = calculateHoursInfo(r.dayStartTime, r.dayEndTime);
+        const schedHrs = calculateScheduledShiftHours(r);
+        sumSchedHrs += schedHrs;
+        sumActualHrs += hrs.decimal;
 
-      // Tab 3: HR Report (Exact 10-column HR format with AutoFilter)
-      const hrRows = buildHrReportRows(list);
-      const ws3 = XLSX.utils.json_to_sheet(hrRows.length ? hrRows : [{
-        'Request received From': '',
-        'Request received date': '',
-        'Name': '',
-        'Date of OT UK': '',
-        'Day': '',
-        'IST Time': '',
-        'UK Time': '',
-        'Total Hours': '',
-        'Task Worked On': '',
-        'Date of OT IST': ''
-      }]);
-      ws3['!cols'] = [
-        { wch: 22 }, { wch: 20 }, { wch: 22 }, { wch: 16 }, { wch: 13 },
-        { wch: 16 }, { wch: 16 }, { wch: 13 }, { wch: 28 }, { wch: 16 }
-      ];
-      if (ws3['!ref']) {
-        ws3['!autofilter'] = { ref: ws3['!ref'] };
+        otRows.push([
+          toDDMMYYYY(r.shiftDate),
+          r.agentName,
+          r.agentEmail,
+          r.requestedBy,
+          r.shiftLabel,
+          schedHrs,
+          r.dayStartTime ? formatFullTimestampGMT(r.dayStartTime) : '',
+          r.dayStartTime ? formatFullTimestampIST(r.dayStartTime) : '',
+          r.dayEndTime ? formatFullTimestampGMT(r.dayEndTime) : '',
+          r.dayEndTime ? formatFullTimestampIST(r.dayEndTime) : '',
+          hrs.label,
+          hrs.decimal,
+          st.label,
+          r.taskDescription,
+          r.amendmentReason || '',
+          r.amendedBy || ''
+        ]);
       }
-      XLSX.utils.book_append_sheet(wb, ws3, 'HR Report');
+
+      otRows.push([
+        'PAYROLL SUMMARY',
+        `${list.length} Shift(s)`,
+        '',
+        '',
+        'TOTAL',
+        Number(sumSchedHrs.toFixed(2)),
+        '',
+        '',
+        '',
+        '',
+        '',
+        Number(sumActualHrs.toFixed(2)),
+        '',
+        '',
+        '',
+        ''
+      ]);
+
+      const wsOt = XLSX.utils.aoa_to_sheet(otRows);
+      wsOt['!cols'] = [
+        { wch: 17 }, { wch: 20 }, { wch: 30 }, { wch: 16 },
+        { wch: 24 }, { wch: 12 }, { wch: 23 }, { wch: 23 },
+        { wch: 23 }, { wch: 23 }, { wch: 13 }, { wch: 14 },
+        { wch: 16 }, { wch: 32 }, { wch: 30 }, { wch: 20 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsOt, 'OT Shift Report');
+
+      // ---------------------------------------------------------------------
+      // TAB 2: Client Billing (Strict Scheduled Shift Times & Hours, Empty Rate)
+      // ---------------------------------------------------------------------
+      const clientHeaders = ['OT Date', 'OT Day', 'Time', 'Quantity', 'OT By', 'Comments', 'Unit', 'Rate'];
+      const clientRows = [clientHeaders];
+
+      for (const r of list) {
+        const { startDt, endDt } = getScheduledDateTimes(r);
+        const ukTimeStr = `${formatInTimezone(startDt, 'UTC').slice(0, 5)} to ${formatInTimezone(endDt, 'UTC').slice(0, 5)}`;
+        const dayName = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long' }).format(startDt);
+        const schedHrs = calculateScheduledShiftHours(r);
+
+        clientRows.push([
+          toDDMMYYYY(r.shiftDate),
+          dayName,
+          ukTimeStr,
+          schedHrs,
+          r.agentName,
+          buildClientBillingComment(r),
+          'Hours',
+          ''
+        ]);
+      }
+
+      const wsClient = XLSX.utils.aoa_to_sheet(clientRows);
+      wsClient['!cols'] = [
+        { wch: 14 }, { wch: 13 }, { wch: 16 }, { wch: 11 },
+        { wch: 22 }, { wch: 58 }, { wch: 10 }, { wch: 12 }
+      ];
+      wsClient['!autofilter'] = { ref: `A1:H${Math.max(1, clientRows.length)}` };
+      XLSX.utils.book_append_sheet(wb, wsClient, 'Client Billing');
+
+      // ---------------------------------------------------------------------
+      // TAB 3: HR Report (Strict Scheduled Shift Times in IST & UK + Scheduled Hours)
+      // ---------------------------------------------------------------------
+      const hrHeaders = [
+        'Request received From',
+        'Request received date',
+        'Name',
+        'Date of OT UK',
+        'Day',
+        'IST Time',
+        'UK Time',
+        'Total Hours',
+        'Task Worked On',
+        'Date of OT IST'
+      ];
+      const hrRows = [hrHeaders];
+
+      for (const r of list) {
+        const { startDt, endDt } = getScheduledDateTimes(r);
+        const ukTimeStr = `${formatInTimezone(startDt, 'UTC').slice(0, 5)} to ${formatInTimezone(endDt, 'UTC').slice(0, 5)}`;
+        const istTimeStr = `${formatInTimezone(startDt, 'Asia/Kolkata').slice(0, 5)} to ${formatInTimezone(endDt, 'Asia/Kolkata').slice(0, 5)}`;
+        const dayName = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long' }).format(startDt);
+        const dateOfOtUk = toDDMMYYYY(r.shiftDate);
+        const dateOfOtIst = formatDateInTimezone(startDt, 'Asia/Kolkata');
+        const schedHrs = calculateScheduledShiftHours(r);
+
+        hrRows.push([
+          r.requestedBy,
+          dateOfOtUk,
+          r.agentName,
+          dateOfOtUk,
+          dayName,
+          istTimeStr,
+          ukTimeStr,
+          schedHrs,
+          r.taskDescription,
+          dateOfOtIst
+        ]);
+      }
+
+      const wsHr = XLSX.utils.aoa_to_sheet(hrRows);
+      wsHr['!cols'] = [
+        { wch: 22 }, { wch: 20 }, { wch: 22 }, { wch: 15 },
+        { wch: 13 }, { wch: 17 }, { wch: 17 }, { wch: 12 },
+        { wch: 32 }, { wch: 15 }
+      ];
+      wsHr['!autofilter'] = { ref: `A1:J${Math.max(1, hrRows.length)}` };
+      XLSX.utils.book_append_sheet(wb, wsHr, 'HR Report');
 
       return { wb, count: list.length };
     }
 
-    function exportFilteredExcel(fullAll = false) {
+    function exportFilteredExcel(allRecords = false) {
       if (!window.XLSX) {
-        showToast('Excel Library Loading', 'Please try again in a moment.', 'warning');
+        showToast('Excel Library Loading', 'Please wait a moment for the Excel exporter library to finish loading.', 'warning');
         return;
       }
-      const { wb, count } = buildPayrollWorkbook(fullAll);
+      const { wb, count } = buildPayrollWorkbook(Boolean(allRecords));
       if (!count) {
-        showToast('Nothing to Export', 'No shifts available for export.', 'warning');
+        showToast('Nothing to Export', 'No shifts match the current roster filters.', 'warning');
         return;
       }
-      XLSX.writeFile(wb, `Ipath_Outco_OT_Payroll_${getTodayIsoString()}.xlsx`);
-      showToast('Excel Exported', `Downloaded .xlsx (${count} shift(s)) with OT Shift Report, Client Billing & HR Report tabs.`, 'success');
+      const fname = `Ipath_Outco_OT_Report_${getTodayIsoString()}.xlsx`;
+      XLSX.writeFile(wb, fname);
+      showToast('Excel Exported', `Downloaded ${fname} (${count} shifts across OT Shift Report, Client Billing & HR Report).`, 'success');
     }
 
     // =========================================================================
-    // 15. GOOGLE CLOUD / DRIVE SYNC CENTER (OAUTH 2.0 + AUTO-SYNC)
+    // 15. GOOGLE CLOUD / DRIVE SYNC (OAUTH + AUTO-SYNC + BACKUP RESTORE)
     // =========================================================================
     function openGoogleCloudModal() {
-      document.getElementById('cfgGcloudClientId').value = settings.gcloudClientId || '';
-      document.getElementById('cfgGcloudAutoSync').checked = Boolean(settings.gcloudAutoSync);
-      document.getElementById('gcloudOriginPreview').textContent = window.location.origin || 'https://your-domain.com';
+      const clientInput = document.getElementById('cfgGcloudClientId');
+      const autoBox = document.getElementById('cfgGcloudAutoSync');
+      const originEl = document.getElementById('gcloudOriginPreview');
+      if (clientInput) clientInput.value = settings.gcloudClientId || '';
+      if (autoBox) autoBox.checked = Boolean(settings.gcloudAutoSync);
+      if (originEl) originEl.textContent = window.location.origin || 'https://your-portal-url';
       updateGoogleCloudUI();
       document.getElementById('googleCloudModal').classList.remove('hidden');
-      if (gcloudAccessToken) listGoogleDriveBackups();
     }
 
     function closeGoogleCloudModal() {
@@ -4825,19 +5420,13 @@
     }
 
     async function saveGoogleCloudConfig() {
-      const gcloudClientId = document.getElementById('cfgGcloudClientId').value.trim();
-      const gcloudAutoSync = document.getElementById('cfgGcloudAutoSync').checked;
+      const gcloudClientId = String(document.getElementById('cfgGcloudClientId')?.value || '').trim();
+      const gcloudAutoSync = Boolean(document.getElementById('cfgGcloudAutoSync')?.checked);
       await saveAppSettings({ gcloudClientId, gcloudAutoSync });
-      showToast('Google Cloud Config Saved', 'OAuth Client ID and Auto-Sync preference saved.', 'success');
-    }
-
-    function copyCurrentOrigin() {
-      const origin = window.location.origin || '';
-      if (copyTextToClipboard(origin)) showToast('Origin Copied', origin, 'success');
+      showToast('Google Cloud Config Saved', 'Updated OAuth Client ID and Auto-Sync preference.', 'success');
     }
 
     function updateGoogleCloudUI() {
-      const connected = Boolean(gcloudAccessToken);
       const dot = document.getElementById('gcloudStatusDot');
       const title = document.getElementById('gcloudStatusTitle');
       const info = document.getElementById('gcloudUserInfo');
@@ -4847,9 +5436,14 @@
       const filesSec = document.getElementById('gcloudFilesSection');
       const hdrBadge = document.getElementById('gcloudHeaderBadge');
 
+      const connected = Boolean(gcloudAccessToken);
       if (dot) dot.className = `w-2.5 h-2.5 rounded-full ${connected ? 'bg-emerald-500' : 'bg-slate-400'}`;
       if (title) title.textContent = connected ? 'Connected to Google Cloud / Drive' : 'Not Signed In to Google Cloud';
-      if (info) info.textContent = connected ? `Signed in as ${gcloudUserEmail || 'Google Account'} • Folder: Ipath Outco OT Detail Backups` : 'Enter your Google OAuth Client ID below and click Sign in with Google.';
+      if (info) {
+        info.textContent = connected
+          ? `Signed in${gcloudUserEmail ? ` as ${gcloudUserEmail}` : ''} • Syncing to Drive folder "Ipath Outco OT Detail Backups".`
+          : 'Enter your Google OAuth Client ID below and click Sign in with Google.';
+      }
       btnIn?.classList.toggle('hidden', connected);
       btnOut?.classList.toggle('hidden', !connected);
       actions?.classList.toggle('hidden', !connected);
@@ -4857,34 +5451,45 @@
       hdrBadge?.classList.toggle('hidden', !connected);
     }
 
+    function copyCurrentOrigin() {
+      const origin = window.location.origin || '';
+      if (origin && copyTextToClipboard(origin)) {
+        showToast('Origin Copied', origin, 'success');
+      }
+    }
+
     function signInGoogleCloud() {
-      const clientId = (document.getElementById('cfgGcloudClientId')?.value || settings.gcloudClientId || '').trim();
+      const clientId = String(document.getElementById('cfgGcloudClientId')?.value || settings.gcloudClientId || '').trim();
       if (!clientId) {
-        showToast('Client ID Required', 'Paste your Google Cloud OAuth 2.0 Web Client ID first.', 'warning');
+        showToast('Client ID Required', 'Paste your Google Cloud OAuth Web Client ID and click Save ID first.', 'warning');
         return;
       }
       if (!window.google?.accounts?.oauth2) {
-        showToast('Google SDK Loading', 'Google Identity Services is still loading. Please retry.', 'warning');
+        showToast('Google SDK Unavailable', 'Google Identity Services script is still loading or blocked by the browser.', 'warning');
         return;
       }
+
       gcloudTokenClient = window.google.accounts.oauth2.initTokenClient({
         client_id: clientId,
         scope: 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email',
         callback: async (resp) => {
-          if (resp.error) {
+          if (resp?.error) {
             showToast('Google Sign-In Failed', resp.error_description || resp.error, 'error');
             return;
           }
           gcloudAccessToken = resp.access_token;
+          gcloudFolderId = null;
           try {
             const uRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
               headers: { Authorization: `Bearer ${gcloudAccessToken}` }
             });
             const uData = await uRes.json();
-            gcloudUserEmail = uData.email || '';
-          } catch (_) {}
+            gcloudUserEmail = uData?.email || '';
+          } catch (_) {
+            gcloudUserEmail = '';
+          }
           updateGoogleCloudUI();
-          showToast('Google Cloud Connected', `Signed in as ${gcloudUserEmail || 'Google User'}.`, 'success');
+          showToast('Google Drive Connected', `Signed in${gcloudUserEmail ? ` as ${gcloudUserEmail}` : ''}.`, 'success');
           await listGoogleDriveBackups();
         }
       });
@@ -4899,12 +5504,13 @@
       gcloudUserEmail = '';
       gcloudFolderId = null;
       updateGoogleCloudUI();
-      showToast('Signed Out', 'Disconnected from Google Cloud / Drive.', 'info');
+      showToast('Signed Out', 'Disconnected from Google Drive.', 'info');
     }
 
     async function ensureGcloudFolder() {
       if (gcloudFolderId) return gcloudFolderId;
-      const q = encodeURIComponent("name='Ipath Outco OT Detail Backups' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+      const folderName = 'Ipath Outco OT Detail Backups';
+      const q = encodeURIComponent(`name='${folderName}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
       const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {
         headers: { Authorization: `Bearer ${gcloudAccessToken}` }
       });
@@ -4913,6 +5519,7 @@
         gcloudFolderId = data.files[0].id;
         return gcloudFolderId;
       }
+
       const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
         method: 'POST',
         headers: {
@@ -4920,7 +5527,7 @@
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          name: 'Ipath Outco OT Detail Backups',
+          name: folderName,
           mimeType: 'application/vnd.google-apps.folder'
         })
       });
@@ -4929,42 +5536,48 @@
       return gcloudFolderId;
     }
 
-    async function uploadFileToDrive(filename, mimeType, blobOrString, overwriteExisting = false) {
+    async function uploadFileToDrive(fileName, mimeType, blobOrString, overwriteExisting = true) {
       const folderId = await ensureGcloudFolder();
       let existingId = null;
 
       if (overwriteExisting) {
-        const q = encodeURIComponent(`name='${filename}' and '${folderId}' in parents and trashed=false`);
-        const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`, {
+        const q = encodeURIComponent(`name='${fileName.replace(/'/g, "\\'")}' and '${folderId}' in parents and trashed=false`);
+        const listRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`, {
           headers: { Authorization: `Bearer ${gcloudAccessToken}` }
         });
-        const searchData = await searchRes.json();
-        if (searchData.files?.length) existingId = searchData.files[0].id;
+        const listData = await listRes.json();
+        if (listData.files && listData.files.length > 0) {
+          existingId = listData.files[0].id;
+        }
       }
 
-      const metadata = existingId ? { name: filename, mimeType } : { name: filename, mimeType, parents: [folderId] };
+      const metadata = existingId
+        ? { name: fileName, mimeType }
+        : { name: fileName, mimeType, parents: [folderId] };
+
       const form = new FormData();
       form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-      form.append('file', blobOrString instanceof Blob ? blobOrString : new Blob([blobOrString], { type: mimeType }));
+      const contentBlob = blobOrString instanceof Blob ? blobOrString : new Blob([blobOrString], { type: mimeType });
+      form.append('file', contentBlob);
 
-      const endpoint = existingId
+      const uploadUrl = existingId
         ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart`
         : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
 
-      const res = await fetch(endpoint, {
+      const res = await fetch(uploadUrl, {
         method: existingId ? 'PATCH' : 'POST',
         headers: { Authorization: `Bearer ${gcloudAccessToken}` },
         body: form
       });
-      if (!res.ok) throw new Error('Google Drive upload failed.');
-      return await res.json();
+      if (!res.ok) {
+        const errTxt = await res.text();
+        throw new Error(errTxt || `Drive upload failed (${res.status})`);
+      }
+      return res.json();
     }
 
-    async function syncAllDataToGoogleDrive(datedSnapshot = false) {
-      if (!gcloudAccessToken) {
-        showToast('Not Signed In', 'Please sign in with Google first.', 'warning');
-        return;
-      }
+    async function syncAllDataToGoogleDrive(asDatedSnapshot = false) {
+      if (!gcloudAccessToken) return;
       try {
         const payload = JSON.stringify({
           exportedAt: new Date().toISOString(),
@@ -4976,15 +5589,15 @@
           agentPins
         }, null, 2);
 
-        const fname = datedSnapshot
+        const fname = asDatedSnapshot
           ? `Ipath_Outco_OT_Snapshot_${getTodayIsoString()}_${Date.now().toString().slice(-4)}.json`
           : 'Ipath_Outco_OT_Live_Sync.json';
 
-        await uploadFileToDrive(fname, 'application/json', payload, !datedSnapshot);
-        showToast('Synced to Google Drive', `Saved ${fname} (${records.length} shifts).`, 'success');
+        await uploadFileToDrive(fname, 'application/json', payload, !asDatedSnapshot);
+        showToast('Google Drive Synced', `Saved ${fname} to Google Drive.`, 'success');
         await listGoogleDriveBackups();
       } catch (err) {
-        showToast('Drive Sync Error', err?.message || 'Could not upload to Google Drive.', 'error');
+        showToast('Google Drive Sync Failed', err?.message || 'Could not upload sync file.', 'error');
       }
     }
 
@@ -5732,6 +6345,13 @@
       handleBrandLogoError,
       retryCloudSync,
       switchToLocalModeFallback,
+      openSharedDbFromBanner,
+      openSharedDbModal,
+      closeSharedDbModal,
+      copyFirestoreRulesSnippet,
+      connectSharedFirebaseDb,
+      pushLocalDataToSharedCloud,
+      clearCustomFirebaseConfig,
       switchView,
       requestConsoleAccess,
       closePinLoginModal,
